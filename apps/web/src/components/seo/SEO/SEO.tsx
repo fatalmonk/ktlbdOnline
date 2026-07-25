@@ -4,7 +4,7 @@ import { COMPANY_NAME } from "../../../lib/constants";
 
 const SEO = {
   siteName: COMPANY_NAME,
-  siteUrl: "https://ktlbd.com/",
+  siteUrl: "https://www.ktlbd.com/",
   defaultDescription: ORGANIZATION_SCHEMA_DESCRIPTION,
 };
 
