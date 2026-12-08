@@ -31,6 +31,27 @@ const AnnualReportsPage = () => {
               financial statements, strategic initiatives, and future outlook.
             </p>
 
+            <section
+              aria-labelledby="audited-financial-statements"
+              className="mb-10 rounded-lg bg-neutral-50 p-6"
+            >
+              <h2
+                id="audited-financial-statements"
+                className="text-xl font-semibold"
+              >
+                Audited Financial Statements
+              </h2>
+              <p className="mt-2 text-neutral-800">
+                Financial year ended 30 June 2026.
+              </p>
+              <a
+                className="mt-3 inline-block text-primary underline underline-offset-4"
+                href="/investor-documents/ktl-2026-audit-report.pdf"
+              >
+                KTL Audit Report (PDF, 30.6 MB)
+              </a>
+            </section>
+
             <div className="space-y-6">
               <div className="bg-neutral-50 p-6 rounded-lg">
                 <div className="flex items-center justify-between mb-4">
