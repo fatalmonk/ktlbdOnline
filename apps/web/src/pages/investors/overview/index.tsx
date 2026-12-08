@@ -71,24 +71,6 @@ const InvestorsOverview = () => {
         pageTitle="Investor Overview"
       />
       <div className="bg-[var(--ir-bg)] text-[var(--ir-text)]">
-        <section
-          aria-labelledby="agm-notices"
-          className="mx-auto max-w-[1280px] px-6 py-8 lg:px-8"
-        >
-          <h2 id="agm-notices" className="text-2xl font-bold">
-            AGM Notices
-          </h2>
-          <p className="mt-2">
-            Venue change for both meetings on 30 December 2026.
-          </p>
-          <a
-            className="mt-3 inline-block underline underline-offset-4"
-            href="/investor-documents/ktl-22nd-23rd-agm-notice.pdf"
-          >
-            22nd &amp; 23rd AGM: Notice of Venue Change (PDF, 1.8 MB)
-          </a>
-        </section>
-
         {/* Hero Section with Professional Background */}
         <section className="relative flex min-h-[70vh] items-center justify-center bg-cover bg-center bg-no-repeat bg-investor-hero px-6 py-16 lg:min-h-[75vh] lg:py-24">
           {/* Dark Overlay */}
