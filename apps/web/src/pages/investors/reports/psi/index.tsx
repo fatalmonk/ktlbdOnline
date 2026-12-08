@@ -5,13 +5,12 @@ const PSIReportsPage = () => {
   return (
     <>
       <SEO
-        title="PSI Reports"
-        description="KTL's Pre-Shipment Inspection (PSI) reports and quality assurance documentation. Access detailed inspection reports and compliance certifications."
+        title="Price Sensitive Information (PSI)"
+        description="Read price sensitive information and shareholder disclosures from Kattali Textile Limited."
         keywords={[
-          "PSI reports",
-          "inspection reports",
-          "quality assurance",
-          "compliance reports",
+          "price sensitive information",
+          "investor disclosures",
+          "AGM notices",
           "KTL PSI",
         ]}
       />
@@ -21,60 +20,28 @@ const PSIReportsPage = () => {
           { label: "Investors", to: "/investors" },
           { label: "PSI" },
         ]}
-        pageTitle="PSI Reports"
+        pageTitle="Price Sensitive Information"
       />
       <section className="min-h-screen bg-white text-black">
         <div className="container mx-auto px-4 py-16">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-lg text-neutral-800 mb-8">
-              Access our Pre-Shipment Inspection (PSI) reports and quality
-              assurance documentation. These reports demonstrate our commitment
-              to quality and compliance standards.
-            </p>
-
-            <div className="space-y-6">
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Q3 2024 PSI Report</h3>
-                  <span className="text-sm text-primary">Latest</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  Third quarter 2024 Pre-Shipment Inspection report covering
-                  quality control measures and compliance certifications.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Q2 2024 PSI Report</h3>
-                  <span className="text-sm text-neutral-600">Previous</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  Second quarter PSI report highlighting quality improvements
-                  and enhanced inspection processes.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Q1 2024 PSI Report</h3>
-                  <span className="text-sm text-neutral-600">Previous</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  First quarter PSI report focusing on new quality standards and
-                  inspection methodology improvements.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-            </div>
+          <div className="mx-auto max-w-4xl">
+            <section
+              aria-labelledby="agm-notices"
+              className="rounded-lg bg-neutral-50 p-6"
+            >
+              <h2 id="agm-notices" className="text-2xl font-bold">
+                AGM Notices
+              </h2>
+              <p className="mt-2 text-neutral-800">
+                Venue change for both meetings on 30 December 2026.
+              </p>
+              <a
+                className="mt-3 inline-block text-primary underline underline-offset-4"
+                href="/investor-documents/ktl-22nd-23rd-agm-notice.pdf"
+              >
+                22nd &amp; 23rd AGM: Notice of Venue Change (PDF, 1.8 MB)
+              </a>
+            </section>
           </div>
         </div>
       </section>
