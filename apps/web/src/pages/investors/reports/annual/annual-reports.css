@@ -1,0 +1,115 @@
+/* The site uses a 10px root. Keep this document page's reading sizes explicit. */
+.annual-reports-page {
+  font-size: 16px;
+}
+.annual-reports-page > div {
+  max-width: 1280px;
+  padding: 48px 40px 80px;
+}
+.annual-reports-page header {
+  margin-bottom: 48px;
+}
+.annual-reports-page header nav {
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.annual-reports-page h1 {
+  max-width: none;
+  font-size: 56px;
+}
+.annual-reports-page header p {
+  max-width: 640px;
+  margin-top: 16px;
+  font-size: 18px;
+}
+.annual-reports-page header + div {
+  gap: 48px;
+}
+.annual-reports-page nav[aria-label="Financial Reporting sections"] a {
+  min-height: 52px;
+  padding: 16px 0;
+  font-size: 14px;
+}
+.annual-reports-page nav[aria-label="Financial Reporting sections"] + div {
+  padding-top: 32px;
+}
+.annual-reports-page h2 {
+  font-size: 28px;
+}
+.annual-reports-page #annual-reports {
+  margin-bottom: 36px;
+}
+.annual-reports-page [data-report-gallery] {
+  gap: 40px 48px;
+}
+.annual-reports-page [data-report-gallery] img {
+  max-width: 320px;
+}
+.annual-reports-page [data-report-gallery] h3 {
+  margin-top: 12px;
+}
+.annual-reports-page section a {
+  min-height: 44px;
+  font-size: 16px;
+}
+.annual-reports-page section + section {
+  margin-top: 48px;
+  padding-top: 28px;
+}
+.annual-reports-page #report-archive {
+  font-size: 20px;
+}
+.annual-reports-page #report-archive + p {
+  max-width: 600px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.annual-reports-page [data-report-archive] {
+  margin-top: 20px;
+}
+.annual-reports-page [data-report-archive] li {
+  padding: 16px 0;
+  gap: 6px 24px;
+}
+.annual-reports-page section h3 {
+  font-size: 16px;
+}
+.annual-reports-page section p {
+  font-size: 14px;
+}
+.annual-reports-page #audited-financial-statements + div {
+  margin-top: 24px;
+  padding-bottom: 24px;
+}
+@media (min-width: 1024px) {
+  .annual-reports-page header + div {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .annual-reports-page > div {
+    padding: 28px 20px 48px;
+  }
+  .annual-reports-page header {
+    margin-bottom: 28px;
+  }
+  .annual-reports-page h1 {
+    font-size: 36px;
+  }
+  .annual-reports-page header p {
+    font-size: 16px;
+  }
+  .annual-reports-page h2 {
+    font-size: 24px;
+  }
+  .annual-reports-page #annual-reports {
+    margin-bottom: 28px;
+  }
+  .annual-reports-page [data-report-gallery] img {
+    max-width: 100%;
+  }
+  .annual-reports-page section + section {
+    margin-top: 36px;
+    padding-top: 24px;
+  }
+}
