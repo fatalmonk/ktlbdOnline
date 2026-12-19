@@ -41,6 +41,24 @@ const PSIReportsPage = () => {
               >
                 22nd &amp; 23rd AGM: Notice of Venue Change (PDF, 1.8 MB)
               </a>
+              <ul className="mt-6 space-y-3 border-t border-neutral-200 pt-4">
+                <li>
+                  <a
+                    className="text-primary underline underline-offset-4"
+                    href="/investor-documents/ktl-22nd-agm-notice-2024-25.pdf"
+                  >
+                    22nd AGM: Notice for FY 2024–25 (PDF, 3.4 MB)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="text-primary underline underline-offset-4"
+                    href="/investor-documents/ktl-22nd-agm-proxy-form-2024-25.pdf"
+                  >
+                    22nd AGM: Proxy Form and Attendance Slip (PDF, 875 kB)
+                  </a>
+                </li>
+              </ul>
             </section>
           </div>
         </div>

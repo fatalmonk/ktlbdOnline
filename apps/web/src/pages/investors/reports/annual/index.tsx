@@ -32,6 +32,21 @@ const AnnualReportsPage = () => {
             </p>
 
             <section
+              aria-labelledby="annual-report-2024-25"
+              className="mb-10 rounded-lg bg-neutral-50 p-6"
+            >
+              <h2 id="annual-report-2024-25" className="text-xl font-semibold">
+                Annual Report 2024–25
+              </h2>
+              <a
+                className="mt-3 inline-block text-primary underline underline-offset-4"
+                href="/investor-documents/ktl-annual-report-2024-25.pdf"
+              >
+                Download Annual Report 2024–25 (PDF, 63.9 MB)
+              </a>
+            </section>
+
+            <section
               aria-labelledby="audited-financial-statements"
               className="mb-10 rounded-lg bg-neutral-50 p-6"
             >
