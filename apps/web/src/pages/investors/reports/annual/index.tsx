@@ -1,5 +1,6 @@
 import SEO from "../../../../components/seo/SEO";
 import SubpageHeader from "../../../../components/shared/SubpageHeader";
+import InvestorDocument from "../InvestorDocument";
 
 const AnnualReportsPage = () => {
   return (
@@ -23,95 +24,41 @@ const AnnualReportsPage = () => {
         ]}
         pageTitle="Annual Reports"
       />
-      <section className="min-h-screen bg-white text-black">
-        <div className="container mx-auto px-4 py-16">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-lg text-neutral-800 mb-8">
-              Comprehensive annual reports covering KTL's yearly performance,
-              financial statements, strategic initiatives, and future outlook.
-            </p>
-
-            <section
-              aria-labelledby="annual-report-2024-25"
-              className="mb-10 rounded-lg bg-neutral-50 p-6"
-            >
-              <h2 id="annual-report-2024-25" className="text-xl font-semibold">
-                Annual Report 2024–25
-              </h2>
-              <a
-                className="mt-3 inline-block text-primary underline underline-offset-4"
-                href="/investor-documents/ktl-annual-report-2024-25.pdf"
-              >
-                Download Annual Report 2024–25 (PDF, 63.9 MB)
-              </a>
-            </section>
-
-            <section
-              aria-labelledby="audited-financial-statements"
-              className="mb-10 rounded-lg bg-neutral-50 p-6"
-            >
-              <h2
-                id="audited-financial-statements"
-                className="text-xl font-semibold"
-              >
-                Audited Financial Statements
-              </h2>
-              <p className="mt-2 text-neutral-800">
-                Financial year ended 30 June 2026.
-              </p>
-              <a
-                className="mt-3 inline-block text-primary underline underline-offset-4"
-                href="/investor-documents/ktl-2026-audit-report.pdf"
-              >
-                KTL Audit Report (PDF, 30.6 MB)
-              </a>
-            </section>
-
-            <div className="space-y-6">
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Annual Report 2023</h3>
-                  <span className="text-sm text-primary">Latest</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  Complete annual report for 2023 including financial
-                  performance, sustainability initiatives, and strategic
-                  achievements.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Annual Report 2022</h3>
-                  <span className="text-sm text-neutral-600">Previous</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  Annual report highlighting growth in international markets and
-                  expansion of manufacturing capabilities.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-semibold">Annual Report 2021</h3>
-                  <span className="text-sm text-neutral-600">Previous</span>
-                </div>
-                <p className="text-neutral-800 mb-4">
-                  Annual report focusing on digital transformation and
-                  sustainable manufacturing practices.
-                </p>
-                <button className="text-primary hover:underline">
-                  Download PDF
-                </button>
-              </div>
-            </div>
-          </div>
+      <section className="min-h-screen bg-slate-50 text-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <p className="mb-6 max-w-2xl text-lg leading-relaxed text-slate-700">
+            KTL’s annual reports, financial statements and year-end performance.
+          </p>
+          <section id="annual-report-2024-25" aria-label="Annual Report 2024–25" className="scroll-mt-28">
+            <InvestorDocument
+              variant="featured"
+              headingLevel={2}
+              title="Annual Report 2024–25"
+              description="The full report for the financial year, including financial statements and a review of the business."
+              href="/investor-documents/ktl-annual-report-2024-25.pdf"
+              size="63.9 MB"
+            />
+          </section>
+          <section aria-labelledby="audited-financial-statements" className="mt-10">
+            <h2 id="audited-financial-statements" className="mb-4 text-2xl font-bold tracking-tight">Audited Financial Statements</h2>
+            <InvestorDocument
+              title="KTL Audit Report"
+              description="Financial year ended 30 June 2026."
+              href="/investor-documents/ktl-2026-audit-report.pdf"
+              size="30.6 MB"
+            />
+          </section>
+          <section aria-labelledby="report-archive" className="mt-10">
+            <h2 id="report-archive" className="mb-4 text-2xl font-bold tracking-tight">Earlier reporting years</h2>
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {[2023, 2022, 2021].map((year) => (
+                <li key={year} className="rounded-xl border border-slate-200 bg-white p-4">
+                  <p className="font-semibold">Annual Report {year}</p>
+                  <p className="mt-1 text-sm text-slate-600">No PDF link on this page</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
     </>
