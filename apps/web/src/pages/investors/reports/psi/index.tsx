@@ -1,6 +1,5 @@
 import SEO from "../../../../components/seo/SEO";
-import SubpageHeader from "../../../../components/shared/SubpageHeader";
-import InvestorDocument from "../InvestorDocument";
+import InvestorDocument, { InvestorPageHeader } from "../InvestorDocument";
 
 const PSIReportsPage = () => {
   return (
@@ -15,43 +14,42 @@ const PSIReportsPage = () => {
           "KTL PSI",
         ]}
       />
-      <SubpageHeader
-        breadcrumbItems={[
-          { label: "Home", to: "/" },
-          { label: "Investors", to: "/investors" },
-          { label: "PSI" },
-        ]}
-        pageTitle="Price Sensitive Information"
-      />
-      <section className="min-h-screen bg-slate-50 text-slate-950">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="header-spacing bg-white text-neutral-950">
+        <div className="mx-auto max-w-6xl px-4 pb-14 pt-7 sm:px-6 sm:pt-10 lg:px-8">
+          <InvestorPageHeader
+            title="Price Sensitive Information"
+            intro="Meeting notices and shareholder forms from Kattali Textile Limited."
+          />
           <section aria-labelledby="agm-notices">
-            <h2 id="agm-notices" className="mb-2 text-2xl font-bold tracking-tight">AGM Notices</h2>
-            <p className="mb-6 text-lg text-slate-700">Meeting notices and shareholder forms.</p>
-            <InvestorDocument
-              variant="featured"
-              title="22nd &amp; 23rd AGM: Notice of Venue Change"
-              description="Venue change for both meetings on 30 December 2026."
-              href="/investor-documents/ktl-22nd-23rd-agm-notice.pdf"
-              size="1.8 MB"
-            />
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <InvestorDocument
-                title="22nd AGM: Notice for FY 2024–25"
-                description="Read the official meeting notice for the financial year."
-                href="/investor-documents/ktl-22nd-agm-notice-2024-25.pdf"
-                size="3.4 MB"
-              />
-              <InvestorDocument
-                title="22nd AGM: Proxy Form and Attendance Slip"
-                description="Open the original proxy form and attendance slip."
-                href="/investor-documents/ktl-22nd-agm-proxy-form-2024-25.pdf"
-                size="875 kB"
-              />
-            </div>
+            <h2 id="agm-notices" className="mb-4 font-heading text-2xl font-bold tracking-tight">AGM Notices</h2>
+            <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
+              <li>
+                <InvestorDocument
+                  featured
+                  title="22nd &amp; 23rd AGM: Notice of Venue Change"
+                  description="Venue change for both meetings on 30 December 2026."
+                  href="/investor-documents/ktl-22nd-23rd-agm-notice.pdf"
+                  size="1.8 MB"
+                />
+              </li>
+              <li>
+                <InvestorDocument
+                  title="22nd AGM: Notice for FY 2024–25"
+                  href="/investor-documents/ktl-22nd-agm-notice-2024-25.pdf"
+                  size="3.4 MB"
+                />
+              </li>
+              <li>
+                <InvestorDocument
+                  title="22nd AGM: Proxy Form and Attendance Slip"
+                  href="/investor-documents/ktl-22nd-agm-proxy-form-2024-25.pdf"
+                  size="875 kB"
+                />
+              </li>
+            </ul>
           </section>
         </div>
-      </section>
+      </div>
     </>
   );
 };
