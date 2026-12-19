@@ -26,6 +26,7 @@ export type Price = {
   asOf: string;
   source?: string;
   sourceUrl?: string;
+  category?: string;
   change?: number;
   changePercent?: number;
   volume?: number;

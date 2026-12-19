@@ -4,5 +4,14 @@
   "value": 17.1,
   "asOf": "2026-12-17",
   "source": "DSE",
-  "sourceUrl": "https://www.dse.com.bd/company/KTL"
+  "sourceUrl": "https://www.dse.com.bd/company/KTL",
+  "category": "Z",
+  "change": -0.1,
+  "changePercent": -0.58,
+  "volume": 2727887,
+  "priorClose": 17.2,
+  "weekRange52": {
+    "low": 8.5,
+    "high": 17.6
+  }
 }
