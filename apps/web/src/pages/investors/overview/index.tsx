@@ -3,25 +3,31 @@ import type { KPI, IRFile, IRItem, Price } from "../../../ir/types";
 import SEO from "../../../components/seo/SEO";
 import SubpageHeader from "../../../components/shared/SubpageHeader";
 
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  }).format(new Date(value));
+
 const InvestorsOverview = () => {
   const [price, setPrice] = useState<Price | null>(null);
   const [kpis, setKpis] = useState<KPI[]>([]);
   const [results, setResults] = useState<IRFile[]>([]);
   const [filings, setFilings] = useState<IRItem[]>([]);
-  const [press, setPress] = useState<IRItem[]>([]);
   const [events, setEvents] = useState<IRItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [priceRes, kpisRes, resultsRes, filingsRes, pressRes, eventsRes] =
+        const [priceRes, kpisRes, resultsRes, filingsRes, eventsRes] =
           await Promise.all([
             fetch("/data/ir/price.json"),
             fetch("/data/ir/kpis.json"),
             fetch("/data/ir/results.json"),
             fetch("/data/ir/filings.json"),
-            fetch("/data/ir/press.json"),
             fetch("/data/ir/events.json"),
           ]);
 
@@ -29,7 +35,6 @@ const InvestorsOverview = () => {
         if (kpisRes.ok) setKpis(await kpisRes.json());
         if (resultsRes.ok) setResults(await resultsRes.json());
         if (filingsRes.ok) setFilings(await filingsRes.json());
-        if (pressRes.ok) setPress(await pressRes.json());
         if (eventsRes.ok) setEvents(await eventsRes.json());
       } catch (error) {
         console.error("Error fetching IR data:", error);
@@ -124,13 +129,14 @@ const InvestorsOverview = () => {
                 Investor Snapshot
               </h2>
               <p className="mt-4 text-caption leading-7 text-[var(--ir-muted)]">
-                Key figures (placeholder). Replace with live feed.
+                Dated exchange and company disclosures. The share price is a
+                closing snapshot, not a live quote.
               </p>
               <a
                 className="mt-6 inline-block underline text-[var(--ir-text)]"
-                href="#investor-relations"
+                href="/investors/stock"
               >
-                Investor Relations
+                Stock information
               </a>
             </div>
             <div className="relative ir-pattern rounded-md">
@@ -152,7 +158,19 @@ const InvestorsOverview = () => {
                   )}
                 </div>
                 <div className="mt-2 text-sm text-[var(--ir-muted)]">
-                  {price?.symbol ?? "—"} · {price?.asOf ?? ""}
+                  {price && (
+                    <>
+                      {price.symbol} ·{" "}
+                      {price.sourceUrl ? (
+                        <a className="underline" href={price.sourceUrl}>
+                          {price.source} close
+                        </a>
+                      ) : (
+                        "Closing price"
+                      )}{" "}
+                      · {formatDate(price.asOf)}
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -162,7 +180,7 @@ const InvestorsOverview = () => {
 
         {/* KPIs */}
         <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-12">
-          <h3 className="text-2xl font-semibold">Key KPIs</h3>
+          <h3 className="text-2xl font-semibold">Key Figures</h3>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
             {kpis.map((k, i) => (
               <div key={i} className="rounded-lg border p-6">
@@ -171,6 +189,14 @@ const InvestorsOverview = () => {
                 {k.footnote && (
                   <div className="mt-1 text-xs text-neutral-500">
                     {k.footnote}
+                    {k.sourceUrl && (
+                      <>
+                        {" · "}
+                        <a className="underline" href={k.sourceUrl}>
+                          Source
+                        </a>
+                      </>
+                    )}
                   </div>
                 )}
               </div>
@@ -189,21 +215,24 @@ const InvestorsOverview = () => {
               <li key={i} className="border rounded-lg p-4 hover:shadow-sm">
                 <div className="text-base font-medium">{f.title}</div>
                 <div className="text-sm text-neutral-600 mt-1">
-                  {new Date(f.date).toLocaleDateString()}
+                  {f.period === "quarter" ? "Quarter ended" : "Year ended"}{" "}
+                  {formatDate(f.date)}
                 </div>
                 <a className="mt-3 inline-flex underline" href={f.href}>
-                  Download
+                  Download PDF
                 </a>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* SEC Filings */}
+        {/* Company disclosures */}
         <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-12">
           <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-semibold">SEC Filings</h3>
-            <a className="underline" href="#">
+            <h3 className="text-2xl font-semibold">
+              Price Sensitive Information
+            </h3>
+            <a className="underline" href="/investors/reports/psi">
               See all
             </a>
           </div>
@@ -214,86 +243,56 @@ const InvestorsOverview = () => {
                   {it.title}
                 </a>
                 <time className="text-sm text-neutral-600">
-                  {new Date(it.date).toLocaleDateString()}
+                  {formatDate(it.date)}
                 </time>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* Press Releases */}
+        {/* Shareholder meetings */}
         <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-12">
-          <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-semibold">Press Releases</h3>
-            <a className="underline" href="#">
-              See all
-            </a>
-          </div>
+          <h3 className="text-2xl font-semibold">Shareholder Meetings</h3>
+          <p className="mt-3 text-neutral-600">
+            Revised venue for both meetings: Chittagong Club Limited, Sports
+            Complex (2nd Floor), S.S. Khaled Road, Chattogram.
+          </p>
           <ul className="mt-6 space-y-3">
-            {press.map((it, i) => (
-              <li key={i} className="flex justify-between gap-4 border-b py-3">
-                <a className="underline" href={it.href}>
-                  {it.title}
+            {events.map((event) => (
+              <li
+                key={event.title}
+                className="flex flex-wrap justify-between gap-2 border-b py-3"
+              >
+                <a className="underline" href={event.href}>
+                  {event.title}
                 </a>
-                <time className="text-sm text-neutral-600">
-                  {new Date(it.date).toLocaleDateString()}
-                </time>
+                <div className="text-sm text-neutral-600">
+                  <time dateTime={event.date}>{formatDate(event.date)}</time>
+                  {event.detail && ` · ${event.detail}`}
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* Events & Presentations */}
-        <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-12">
-          <div className="flex items-baseline justify-between">
-            <h3 className="text-2xl font-semibold">Events & Presentations</h3>
-            <a className="underline" href="#">
-              See all
-            </a>
-          </div>
+        <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-12 border-t">
+          <h3 className="text-2xl font-semibold">Investor Resources</h3>
           <ul className="mt-6 space-y-3">
-            {events.map((it, i) => (
-              <li key={i} className="flex justify-between gap-4 border-b py-3">
-                <a className="underline" href={it.href}>
-                  {it.title}
-                </a>
-                <time className="text-sm text-neutral-600">
-                  {new Date(it.date).toLocaleDateString()}
-                </time>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Email Alerts CTA */}
-        <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-16 bg-neutral-50 rounded-xl my-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-2xl font-semibold">Email Alerts</h3>
-              <p className="text-neutral-600 mt-2">
-                Subscribe to updates (placeholder form).
-              </p>
-            </div>
-            <form className="flex gap-3 w-full md:w-auto">
-              <input
-                className="border rounded-md px-3 h-11 w-full md:w-80"
-                placeholder="you@example.com"
-                aria-label="Email"
-              />
-              <button className="h-11 px-6 rounded-md bg-black text-white">
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </section>
-
-        {/* Contact/Resources */}
-        <section className="mx-auto max-w-[1280px] px-6 lg:px-8 py-16 border-t">
-          <h3 className="text-2xl font-semibold">IR Contacts & Resources</h3>
-          <ul className="mt-6 list-disc pl-5 space-y-2 text-neutral-700">
-            <li>IR inbox (placeholder)</li>
-            <li>Download center (placeholder)</li>
-            <li>Corporate governance links (placeholder)</li>
+            <li>
+              <a className="underline" href="/investors/reports/annual">
+                Annual reports and audited statements
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/investors/reports/psi">
+                Official notices and proxy materials
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/investors/contacts">
+                Investor contacts
+              </a>
+            </li>
           </ul>
         </section>
       </div>

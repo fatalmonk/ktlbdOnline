@@ -1,22 +1,21 @@
 [
   {
-    "title": "Q3 2024 Financial Results",
-    "href": "/docs/ktl-q3-2024-results.pdf",
+    "title": "Unaudited Financial Statements · Q1 FY2026–27",
+    "href": "/investor-documents/ktl-22nd-23rd-agm-notice.pdf#page=2",
     "kind": "pdf",
-    "date": "2024-11-15",
-    "size": "2.1 MB"
+    "date": "2026-09-30",
+    "period": "quarter"
   },
   {
-    "title": "Q3 2024 Earnings Presentation",
-    "href": "/docs/ktl-q3-2024-presentation.pdf",
-    "kind": "deck",
-    "date": "2024-11-15",
-    "size": "5.8 MB"
+    "title": "Audited Financial Statements · FY2025–26",
+    "href": "/investor-documents/ktl-2026-audit-report.pdf",
+    "kind": "pdf",
+    "date": "2026-06-30"
   },
   {
-    "title": "Q3 2024 Earnings Call Replay",
-    "href": "https://investors.ktlbd.com/webcast",
-    "kind": "webcast",
-    "date": "2024-11-15"
+    "title": "Annual Report · FY2024–25",
+    "href": "/investor-documents/ktl-annual-report-2024-25.pdf",
+    "kind": "pdf",
+    "date": "2025-06-30"
   }
 ]

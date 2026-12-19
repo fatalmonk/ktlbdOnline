@@ -1,22 +1,26 @@
 [
   {
-    "label": "Market cap",
-    "value": "৳1,139.8M",
-    "footnote": "DSE (mn BDT), Apr 2, 2026"
+    "label": "Shares outstanding",
+    "value": "116,305,200",
+    "footnote": "Exchange-reported share count",
+    "sourceUrl": "https://www.dse.com.bd/company/KTL"
   },
   {
-    "label": "P/E (trailing)",
-    "value": "120×",
-    "footnote": "DSE basic EPS (continuing), Apr 2, 2026"
+    "label": "Basic EPS · Q1 FY2026–27",
+    "value": "৳0.06",
+    "footnote": "Unaudited · quarter ended 30 September 2026",
+    "sourceUrl": "/investor-documents/ktl-22nd-23rd-agm-notice.pdf#page=1"
   },
   {
-    "label": "EPS (9M FY25)",
-    "value": "৳0.13",
-    "footnote": "Basic, unaudited interim (DSE)"
+    "label": "Recommended cash dividend",
+    "value": "0.10%",
+    "footnote": "FY2025–26 · board recommendation",
+    "sourceUrl": "https://www.cse.com.bd/company/companydetails/KTL"
   },
   {
-    "label": "Latest cash dividend",
-    "value": "0.25%",
-    "footnote": "FY2024 (DSE company page)"
+    "label": "Public shareholding",
+    "value": "49.52%",
+    "footnote": "As at 30 November 2026",
+    "sourceUrl": "https://www.cse.com.bd/company/companydetails/KTL"
   }
 ]

@@ -4,20 +4,28 @@ export type IRFile = {
   kind: "pdf" | "webcast" | "deck" | "xlsx";
   date: string;
   size?: string;
+  period?: "quarter" | "year";
 };
 export type IRItem = {
   title: string;
   href: string;
   date: string;
   category?: string;
+  detail?: string;
 };
-export type KPI = { label: string; value: string; footnote?: string };
+export type KPI = {
+  label: string;
+  value: string;
+  footnote?: string;
+  sourceUrl?: string;
+};
 export type Price = {
   symbol: string;
   currency: string;
   value: number;
   asOf: string;
   source?: string;
+  sourceUrl?: string;
   change?: number;
   changePercent?: number;
   volume?: number;
