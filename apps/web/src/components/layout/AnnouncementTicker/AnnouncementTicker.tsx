@@ -35,7 +35,6 @@ const AnnouncementTicker: React.FC<AnnouncementTickerProps> = ({
               ? "Play news ticker"
               : "Pause news ticker"
         }
-        aria-pressed={effectivePaused}
         className="z-10 flex h-[44px] w-[44px] min-h-[44px] min-w-[44px] shrink-0 items-center justify-center bg-red-600 text-[1.4rem] font-semibold text-white outline-none transition-colors hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
       >
         <span aria-hidden="true">{effectivePaused ? "▶" : "❚❚"}</span>

@@ -46,7 +46,7 @@ test.describe("Corporate shell", () => {
     const partner = page.getByRole("button", { name: "Play partner logos" });
     await partner.scrollIntoViewIfNeeded();
     await expect(partner).toBeVisible();
-    await expect(partner).toHaveAttribute("aria-pressed", "true");
+    await expect(partner).not.toHaveAttribute("aria-pressed");
   });
 
   test("quote route makes it clear enquiries are manually sent", async ({
@@ -99,7 +99,36 @@ test("a complete RFQ is an editable draft, never a simulated submission", async 
     await page.evaluate(() => localStorage.getItem("rfq_form_draft")),
   ).toBeNull();
   await page.getByRole("button", { name: "Edit request" }).click();
-  await expect(page.getByText("Synthetic Buyer")).toBeVisible();
+  const fullName = page.getByLabel("Full Name");
+  await expect(fullName).toHaveValue("Example Tester", { timeout: 2000 });
+  await fullName.fill("Updated Tester");
+  // The entire request remains editable; return to the product details.
+  for (const field of ["Company Name", "Timeline", "Quantity (units)"]) {
+    await page.getByRole("button", { name: "Previous", exact: true }).click();
+    await expect(page.getByLabel(field)).toBeVisible();
+  }
+  const quantity = page.getByLabel("Quantity (units)");
+  await expect(quantity).toHaveValue("1200");
+  await quantity.fill("1500");
+  for (const field of ["Timeline", "Company Name", "Full Name"]) {
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.getByLabel(field)).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Review Your Request" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Prepare email draft" }).click();
+  const revised = page.getByRole("link", { name: "Open email draft" });
+  await expect(revised).toBeVisible();
+  const revisedBody = decodeURIComponent((await revised.getAttribute("href"))!);
+  expect(revisedBody).toContain("1500 pcs");
+  expect(revisedBody).toContain("Updated Tester");
+  expect(revisedBody).toContain("Synthetic Buyer");
+  expect(revisedBody).not.toContain("1200 pcs");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Nothing has been sent" }),
+  ).toBeVisible();
 });
 
 test("hero has a local photo when external stock images are unavailable", async ({
@@ -164,3 +193,78 @@ for (const path of ["/", "/rfq"]) {
     });
   }
 }
+
+test("slideshow action names accurately describe play and pause without pressed state", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const play = page.getByRole("button", {
+    name: "Play slideshow",
+    exact: true,
+  });
+  await expect(play).toBeVisible();
+  await expect(play).not.toHaveAttribute("aria-pressed");
+  await play.click();
+  const pause = page.getByRole("button", {
+    name: "Pause slideshow",
+    exact: true,
+  });
+  await expect(pause).toBeVisible();
+  await expect(pause).not.toHaveAttribute("aria-pressed");
+  await pause.click();
+  await expect(play).toBeVisible();
+});
+
+test("partner logo action names accurately describe play and pause without pressed state", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const play = page.getByRole("button", {
+    name: "Play partner logos",
+    exact: true,
+  });
+  await play.scrollIntoViewIfNeeded();
+  await expect(play).not.toHaveAttribute("aria-pressed");
+  await play.click();
+  const pause = page.getByRole("button", {
+    name: "Pause partner logos",
+    exact: true,
+  });
+  await expect(pause).toBeVisible();
+  await expect(pause).not.toHaveAttribute("aria-pressed");
+  await pause.click();
+  await expect(play).toBeVisible();
+});
+
+test("news ticker action names change without pressed state and reduced motion disables playback", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const ticker = page
+    .getByRole("region", { name: "News and announcements" })
+    .filter({ visible: true });
+  const pause = ticker.getByRole("button", {
+    name: "Pause news ticker",
+    exact: true,
+  });
+  await expect(pause).not.toHaveAttribute("aria-pressed");
+  await pause.click();
+  const play = ticker.getByRole("button", {
+    name: "Play news ticker",
+    exact: true,
+  });
+  await expect(play).toBeVisible();
+  await expect(play).not.toHaveAttribute("aria-pressed");
+  await play.click();
+  await expect(pause).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const disabled = ticker.getByRole("button", {
+    name: "News ticker animation disabled",
+  });
+  await expect(disabled).toBeDisabled();
+  await expect(disabled).not.toHaveAttribute("aria-pressed");
+});

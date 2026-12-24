@@ -29,7 +29,7 @@ describe("Home Page", () => {
       name: /Pause slideshow/i,
     });
     expect(pauseToggle).toBeInTheDocument();
-    expect(pauseToggle).toHaveAttribute("aria-pressed", "false");
+    expect(pauseToggle).not.toHaveAttribute("aria-pressed");
   });
 
   it("renders primary hero image with alt text", () => {

@@ -200,7 +200,6 @@ const EnhancedLogoCarousel: React.FC<EnhancedLogoCarouselProps> = ({
           type="button"
           className="min-h-[44px] rounded-md border border-neutral-300 px-4 font-semibold text-neutral-900 focus-visible:ring-2 focus-visible:ring-amber-400"
           aria-label={isPaused ? "Play partner logos" : "Pause partner logos"}
-          aria-pressed={isPaused}
           onClick={() => setIsPaused((prev) => !prev)}
         >
           {isPaused ? "Play logos" : "Pause logos"}

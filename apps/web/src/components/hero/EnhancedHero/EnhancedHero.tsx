@@ -339,7 +339,6 @@ const EnhancedHero: React.FC = () => {
                 onClick={() => setIsAutoPlay((prev) => !prev)}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 text-[1.35rem] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 aria-label={isAutoPlay ? "Pause slideshow" : "Play slideshow"}
-                aria-pressed={!isAutoPlay}
               >
                 <Suspense
                   fallback={

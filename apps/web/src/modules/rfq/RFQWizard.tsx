@@ -40,7 +40,13 @@ const RFQWizard = () => {
   };
   if (isDraftReady) {
     return (
-      <RFQDraft formData={formData} onEdit={() => setIsDraftReady(false)} />
+      <RFQDraft
+        formData={formData}
+        onEdit={() => {
+          goToStep(5);
+          setIsDraftReady(false);
+        }}
+      />
     );
   }
 
