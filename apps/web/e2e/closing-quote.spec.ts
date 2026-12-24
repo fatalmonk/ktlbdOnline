@@ -21,9 +21,12 @@ const snapshot = (page: Page, path: (typeof routes)[number]) =>
     : path === "/investors"
       ? page.locator("#metric-band")
       : page.getByRole("region", { name: "Stock closing snapshot" });
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, baseURL }) => {
+  if (!baseURL)
+    throw new Error("Closing quote tests require a configured baseURL");
+  const allowedOrigin = new URL(baseURL).origin;
   await page.route("**/*", (r) =>
-    new URL(r.request().url()).origin === "http://127.0.0.1:5190"
+    new URL(r.request().url()).origin === allowedOrigin
       ? r.continue()
       : r.abort(),
   );
@@ -77,12 +80,18 @@ for (const path of routes) {
   test(`unavailable quote can be retried without invented values on ${path}`, async ({
     page,
   }) => {
-    let count = 0;
+    // Keep the source unavailable until the user retries. React StrictMode
+    // may replay the mount effect in development, unlike the production build.
+    let canRecover = false;
+    let initialRequests = 0;
+    let recoveryRequests = 0;
     await page.route("**/data/ir/price.json", (r) => {
-      count++;
-      return count === 1
-        ? r.fulfill({ status: 503, body: "unavailable" })
-        : r.fulfill({ json: quote });
+      if (!canRecover) {
+        initialRequests++;
+        return r.fulfill({ status: 503, body: "unavailable" });
+      }
+      recoveryRequests++;
+      return r.fulfill({ json: quote });
     });
     await page.goto(path);
     const region = snapshot(page, path);
@@ -90,10 +99,12 @@ for (const path of routes) {
       timeout: 5000,
     });
     await expect(region).not.toContainText("17.10");
+    expect(initialRequests).toBeGreaterThan(0);
+    canRecover = true;
     await region.getByRole("button", { name: "Retry stock quote" }).click();
     await expect(region).toContainText("17.10");
     await expect(region).toContainText("17 December 2026");
-    expect(count).toBe(2);
+    expect(recoveryRequests).toBe(1);
   });
 }
 
@@ -149,19 +160,20 @@ test("bundled snapshot is the single actual source for all three routes", async 
 test("a timed-out quote stays unavailable and a retry can recover", async ({
   page,
 }) => {
-  let attempts = 0;
-  let releaseFirst: () => void = () => {};
-  let doneFirst: () => void = () => {};
-  const firstPending = new Promise<void>((resolve) => {
-    releaseFirst = resolve;
+  let canRecover = false;
+  let recoveryRequests = 0;
+  let releaseInitial: () => void = () => {};
+  const initialPending = new Promise<void>((resolve) => {
+    releaseInitial = resolve;
   });
-  const firstDone = new Promise<void>((resolve) => {
-    doneFirst = resolve;
-  });
-  await page.route("**/data/ir/price.json", async (r) => {
-    attempts++;
-    if (attempts === 1) {
-      await firstPending;
+  const initialResponses: Promise<void>[] = [];
+  await page.route("**/data/ir/price.json", (r) => {
+    if (canRecover) {
+      recoveryRequests++;
+      return r.fulfill({ json: quote });
+    }
+    const pending = (async () => {
+      await initialPending;
       try {
         await r.fulfill({
           json: {
@@ -174,12 +186,10 @@ test("a timed-out quote stays unavailable and a retry can recover", async ({
         });
       } catch {
         /* the client has already cancelled this request */
-      } finally {
-        doneFirst();
       }
-    } else {
-      await r.fulfill({ json: quote });
-    }
+    })();
+    initialResponses.push(pending);
+    return pending;
   });
   try {
     await page.goto("/investors/stock");
@@ -187,13 +197,15 @@ test("a timed-out quote stays unavailable and a retry can recover", async ({
     await expect(region).toContainText("Closing quote unavailable", {
       timeout: 8000,
     });
+    expect(initialResponses.length).toBeGreaterThan(0);
+    canRecover = true;
     await region.getByRole("button", { name: "Retry stock quote" }).click();
     await expect(region).toContainText("17.10");
-    releaseFirst();
-    await firstDone;
+    releaseInitial();
+    await Promise.all(initialResponses);
     await expect(region).not.toContainText("12.50");
-    expect(attempts).toBe(2);
+    expect(recoveryRequests).toBe(1);
   } finally {
-    releaseFirst();
+    releaseInitial();
   }
 });
