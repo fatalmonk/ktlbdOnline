@@ -84,6 +84,28 @@ const AnnualReportsPage = () => {
                   className="grid grid-cols-1 items-start gap-x-12 gap-y-10 md:grid-cols-2"
                 >
                   <li className="min-w-0">
+                    <article aria-labelledby="annual-report-2025-26">
+                      <img
+                        src="/investor-media/annual-report-2025-26-cover.jpg"
+                        alt="Official cover of Kattali Textile Limited’s 2025–26 Annual Report"
+                        width={434}
+                        height={560}
+                        className="aspect-[434/560] w-full max-w-[20rem] border border-neutral-200 object-contain"
+                      />
+                      <h3
+                        id="annual-report-2025-26"
+                        className="mt-3 scroll-mt-40"
+                      >
+                        <a
+                          href="/investor-documents/ktl-annual-report-2025-26.pdf"
+                          className={documentLink}
+                        >
+                          Annual Report 2025–26 (PDF)
+                        </a>
+                      </h3>
+                    </article>
+                  </li>
+                  <li className="min-w-0">
                     <article aria-labelledby="annual-report-2024-25">
                       <img
                         src="/investor-media/annual-report-2024-25-cover.jpg"
