@@ -40,12 +40,17 @@ test.describe("Site Navigation", () => {
       await expect(header).toBeVisible();
     });
 
-    test("should navigate to Company overview from header", async ({
+    test("should navigate to Company overview from About menu", async ({
       page,
     }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
       await page
-        .getByRole("navigation", { name: /primary/i })
-        .getByRole("link", { name: /^Company$/i })
+        .getByRole("navigation", { name: "primary", exact: true })
+        .getByRole("button", { name: "About", exact: true })
+        .hover();
+      await page
+        .getByRole("navigation", { name: "About", exact: true })
+        .locator('a[href="/company/our-story"][role="menuitem"]')
         .click();
       await expect(page).toHaveURL(/.*company\/our-story/);
     });
@@ -88,13 +93,13 @@ test.describe("Site Navigation", () => {
 
   test.describe("Call-to-Action Buttons", () => {
     test("should navigate to products from hero CTA", async ({ page }) => {
-      const exploreCTA = page.getByRole("link", {
-        name: /Explore Our Products/i,
-      });
-      if (await exploreCTA.isVisible()) {
-        await exploreCTA.click();
-        await expect(page).toHaveURL(/.*products/);
-      }
+      const cta = page
+        .locator('[aria-roledescription="carousel"]')
+        .first()
+        .getByRole("link", { name: "View Catalogue, all products" });
+      await expect(cta).toBeVisible();
+      await cta.click();
+      await expect(page).toHaveURL(/.*products/);
     });
 
     test("should navigate to contact from CTA section", async ({ page }) => {

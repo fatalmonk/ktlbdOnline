@@ -13,10 +13,14 @@ const ContactStep = ({ contact, updateContact }: ContactStepProps) => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-contact-name"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Full Name *
           </label>
           <input
+            id="rfq-contact-name"
             type="text"
             value={contact.name}
             onChange={(event) => updateContact({ name: event.target.value })}
@@ -26,10 +30,14 @@ const ContactStep = ({ contact, updateContact }: ContactStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-position"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Position/Title *
           </label>
           <input
+            id="rfq-position"
             type="text"
             value={contact.position}
             onChange={(event) =>
@@ -41,10 +49,14 @@ const ContactStep = ({ contact, updateContact }: ContactStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-email"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Email *
           </label>
           <input
+            id="rfq-email"
             type="email"
             value={contact.email}
             onChange={(event) => updateContact({ email: event.target.value })}
@@ -54,10 +66,14 @@ const ContactStep = ({ contact, updateContact }: ContactStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-phone"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Phone *
           </label>
           <input
+            id="rfq-phone"
             type="tel"
             value={contact.phone}
             onChange={(event) => updateContact({ phone: event.target.value })}
@@ -69,9 +85,8 @@ const ContactStep = ({ contact, updateContact }: ContactStepProps) => (
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <p className="text-sm text-blue-800">
-          📧 A confirmation email will be sent to{" "}
-          <strong>{contact.email || "your email"}</strong> once you submit this
-          request.
+          Your contact details will be included in the email draft you review.
+          The website does not send a confirmation or submit the enquiry.
         </p>
       </div>
     </div>

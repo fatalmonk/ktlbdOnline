@@ -14,10 +14,14 @@ export const CompanyStep = ({ company, updateCompany }: CompanyStepProps) => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-company-name"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Company Name *
           </label>
           <input
+            id="rfq-company-name"
             type="text"
             value={company.name}
             onChange={(event) => updateCompany({ name: event.target.value })}
@@ -27,10 +31,14 @@ export const CompanyStep = ({ company, updateCompany }: CompanyStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-country"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Country *
           </label>
           <input
+            id="rfq-country"
             type="text"
             value={company.country}
             onChange={(event) => updateCompany({ country: event.target.value })}
@@ -40,10 +48,14 @@ export const CompanyStep = ({ company, updateCompany }: CompanyStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-industry"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Industry *
           </label>
           <select
+            id="rfq-industry"
             value={company.industry}
             onChange={(event) =>
               updateCompany({ industry: event.target.value })
@@ -61,10 +73,14 @@ export const CompanyStep = ({ company, updateCompany }: CompanyStepProps) => (
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-website"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Website (Optional)
           </label>
           <input
+            id="rfq-website"
             type="url"
             placeholder="https://..."
             value={company.website ?? ""}
@@ -75,10 +91,14 @@ export const CompanyStep = ({ company, updateCompany }: CompanyStepProps) => (
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-neutral-700 mb-2">
+        <label
+          htmlFor="rfq-volume"
+          className="block text-sm font-medium text-neutral-700 mb-2"
+        >
           Annual Volume (Optional)
         </label>
         <input
+          id="rfq-volume"
           type="text"
           placeholder="e.g., 100,000 units/year"
           value={company.annualVolume ?? ""}

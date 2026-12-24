@@ -11,37 +11,17 @@ import {
   initialRFQFormData,
 } from "../modules/rfq/data/rfq.config";
 import { isRFQStepValid } from "../modules/rfq/validation/rfq.validation";
-import {
-  safeLocalStorageGetItem,
-  safeLocalStorageRemoveItem,
-  safeLocalStorageSetItem,
-} from "../lib/storage/safeLocalStorage";
+import { safeLocalStorageRemoveItem } from "../lib/storage/safeLocalStorage";
 
 export const useRFQForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<RFQFormData>(initialRFQFormData);
 
-  // Load from localStorage on mount
+  // Clear only the legacy RFQ draft key; do not persist contact or company
+  // details on the device. The current draft remains in component memory.
   useEffect(() => {
-    const saved = safeLocalStorageGetItem(RFQ_STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setFormData({ ...initialRFQFormData, ...parsed, attachments: [] }); // Don't restore files
-      } catch (error) {
-        console.error("Failed to load saved form data:", error);
-      }
-    }
+    safeLocalStorageRemoveItem(RFQ_STORAGE_KEY);
   }, []);
-
-  // Save to localStorage on change
-  useEffect(() => {
-    const toSave = {
-      ...formData,
-      attachments: [], // Don't save files to localStorage
-    };
-    safeLocalStorageSetItem(RFQ_STORAGE_KEY, JSON.stringify(toSave));
-  }, [formData]);
 
   const updateProducts = (products: ProductSelection[]) => {
     setFormData((prev) => ({ ...prev, products }));

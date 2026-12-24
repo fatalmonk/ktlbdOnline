@@ -47,10 +47,14 @@ export const TimelineStep = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
+            <label
+              htmlFor="rfq-timeline"
+              className="block text-sm font-medium text-neutral-700 mb-2"
+            >
               Timeline *
             </label>
             <select
+              id="rfq-timeline"
               value={requirements.timeline}
               onChange={(event) =>
                 updateRequirements({ timeline: event.target.value })
@@ -68,10 +72,14 @@ export const TimelineStep = ({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-2">
+            <label
+              htmlFor="rfq-destination"
+              className="block text-sm font-medium text-neutral-700 mb-2"
+            >
               Shipping Destination *
             </label>
             <input
+              id="rfq-destination"
               type="text"
               placeholder="Country/Region"
               value={requirements.shippingDestination}
@@ -97,16 +105,21 @@ export const TimelineStep = ({
               className="w-4 h-4 text-blue-600"
             />
             <span className="ml-2 text-sm text-neutral-700">
-              I understand and accept minimum order quantity (MOQ) requirements
+              I understand that minimum order quantities are confirmed by the
+              sales team
             </span>
           </label>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-neutral-700 mb-2">
+          <label
+            htmlFor="rfq-extra"
+            className="block text-sm font-medium text-neutral-700 mb-2"
+          >
             Additional Requirements (Optional)
           </label>
           <textarea
+            id="rfq-extra"
             rows={4}
             placeholder="Any specific requirements, preferences, or questions..."
             value={requirements.additionalRequirements ?? ""}

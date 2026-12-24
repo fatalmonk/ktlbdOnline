@@ -152,7 +152,7 @@ function App() {
           <ViewportHeightInit />
           <div className="min-h-screen bg-white font-body">
             <Header />
-            <main>
+            <main id="main-content" tabIndex={-1}>
               <Suspense fallback={<Loading />}>
                 <Routes>
                   <Route path="/" element={<Home />} />

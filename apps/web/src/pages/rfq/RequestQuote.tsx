@@ -6,7 +6,7 @@ const RequestQuote = () => {
     <>
       <SEO
         title="Request a Quote | KTL"
-        description="Request a custom quote for textile manufacturing. Share your requirements and get a detailed proposal from KTL within 24 hours."
+        description="Request a custom quote for textile manufacturing. Prepare and review your textile manufacturing enquiry to send to KTL by email."
         keywords={[
           "textile quote",
           "manufacturing quote",

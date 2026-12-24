@@ -23,7 +23,7 @@ export const ProductSelectionStep = ({
           category,
           productId: category.toLowerCase(),
           productName: category,
-          quantity: 1000,
+          quantity: 0,
           specifications: {},
         },
       ];
@@ -100,13 +100,17 @@ export const ProductSpecificationsStep = ({
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-2">
+                <label
+                  htmlFor={`rfq-quantity-${index}`}
+                  className="block text-sm font-medium text-neutral-700 mb-2"
+                >
                   Quantity (units)
                 </label>
                 <input
                   type="number"
-                  min="100"
-                  step="100"
+                  id={`rfq-quantity-${index}`}
+                  min="1"
+                  step="1"
                   value={product.quantity}
                   onChange={(event) =>
                     handleQuantityChange(index, event.target.value)
@@ -115,11 +119,15 @@ export const ProductSpecificationsStep = ({
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-neutral-700 mb-2">
+                <label
+                  htmlFor={`rfq-customization-${index}`}
+                  className="block text-sm font-medium text-neutral-700 mb-2"
+                >
                   Customization Notes (Optional)
                 </label>
                 <input
                   type="text"
+                  id={`rfq-customization-${index}`}
                   placeholder="e.g., Custom wash, specific colors"
                   value={product.specifications.customization ?? ""}
                   onChange={(event) =>

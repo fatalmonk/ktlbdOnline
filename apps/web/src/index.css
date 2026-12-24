@@ -13,7 +13,7 @@
 :root {
   --strip-height: 15px;
   --secondary-nav-height: 110px;
-  --ticker-height: 38px;
+  --ticker-height: 44px;
   --sticky-header-height: calc(
     var(--strip-height) + var(--secondary-nav-height)
   );
@@ -48,7 +48,6 @@
     var(--site-header-height-desktop) + var(--ticker-height)
   );
   /* Extra white space between ticker and home hero — mobile/tablet only (<lg); desktop uses no extra gap */
-  --home-hero-ticker-gap: 5.5rem;
   --announcement-ticker-yellow: #ffce00;
   --announcement-ticker-badge-red: #e11a2b;
 
@@ -82,7 +81,7 @@
 @media (max-width: 1023px) {
   :root {
     --strip-height: 6px;
-    --ticker-height: 42px;
+    --ticker-height: 44px;
   }
 }
 

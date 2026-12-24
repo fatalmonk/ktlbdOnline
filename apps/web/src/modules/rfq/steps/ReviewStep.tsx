@@ -72,8 +72,8 @@ export const ReviewStep = ({ formData }: ReviewStepProps) => (
 
       <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
         <p className="text-sm text-yellow-800">
-          ⚠️ Please review all information carefully before submitting. Our team
-          will respond within 24 business hours.
+          Please review all information carefully before preparing your email
+          draft. Nothing has been sent.
         </p>
       </div>
     </div>

@@ -21,7 +21,7 @@ export const RFQ_STEPS: RFQStepConfig[] = [
   { number: 3, name: "Requirements", icon: CheckCircle },
   { number: 4, name: "Company Info", icon: Building },
   { number: 5, name: "Contact Info", icon: User },
-  { number: 6, name: "Review & Submit", icon: Send },
+  { number: 6, name: "Review & Prepare", icon: Send },
 ];
 
 export const PRODUCT_CATEGORIES = [

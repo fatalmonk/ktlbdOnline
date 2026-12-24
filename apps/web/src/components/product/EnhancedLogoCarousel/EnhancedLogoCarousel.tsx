@@ -7,7 +7,7 @@ import React, {
   useReducer,
 } from "react";
 import { createPortal } from "react-dom";
-import { motion, useAnimationFrame } from "framer-motion";
+import { motion, useAnimationFrame, useReducedMotion } from "framer-motion";
 import { createLazyIcon } from "@/lib/lucide-icons";
 
 const ExternalLink = createLazyIcon("ExternalLink");
@@ -61,7 +61,9 @@ const EnhancedLogoCarousel: React.FC<EnhancedLogoCarouselProps> = ({
     ? speed
     : Math.max(24, Math.round(speed * 0.44));
 
-  const [isPaused, setIsPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const [isPaused, setIsPaused] = useState(Boolean(reduceMotion));
+  const [isHovered, setIsHovered] = useState(false);
   const [tip, setTip] = useState<TooltipState | null>(null);
   const [, bumpPosition] = useReducer((x: number) => x + 1, 0);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -89,7 +91,7 @@ const EnhancedLogoCarousel: React.FC<EnhancedLogoCarouselProps> = ({
   );
 
   useAnimationFrame(() => {
-    if (!isPaused && containerRef.current) {
+    if (!isPaused && !isHovered && containerRef.current) {
       scrollX.current += effectiveSpeedRef.current / 60;
       if (scrollX.current >= containerRef.current.scrollWidth / 2) {
         scrollX.current = 0;
@@ -97,6 +99,17 @@ const EnhancedLogoCarousel: React.FC<EnhancedLogoCarouselProps> = ({
       containerRef.current.style.transform = `translateX(-${scrollX.current}px)`;
     }
   });
+
+  useEffect(() => {
+    if (reduceMotion) setIsPaused(true);
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    if (isPaused && containerRef.current) {
+      scrollX.current = 0;
+      containerRef.current.style.transform = "none";
+    }
+  }, [isPaused]);
 
   // Reposition on scroll/resize while tooltip open (anchor moves with marquee)
   useEffect(() => {
@@ -181,56 +194,121 @@ const EnhancedLogoCarousel: React.FC<EnhancedLogoCarouselProps> = ({
       : null;
 
   return (
-    <div className="relative overflow-x-hidden py-8 md:py-14 lg:py-16 xl:py-20">
-      {tooltipBody}
-      {/* Gradient Masks */}
-      <div className="absolute bottom-0 left-0 top-0 z-10 w-14 bg-gradient-to-r from-white to-transparent sm:w-24 md:w-32 lg:w-40" />
-      <div className="absolute bottom-0 right-0 top-0 z-10 w-14 bg-gradient-to-l from-white to-transparent sm:w-24 md:w-32 lg:w-40" />
-
-      {/* Logo Container */}
+    <div className="relative py-8 md:py-14 lg:py-16 xl:py-20">
+      <div className="mb-3 flex justify-center">
+        <button
+          type="button"
+          className="min-h-[44px] rounded-md border border-neutral-300 px-4 font-semibold text-neutral-900 focus-visible:ring-2 focus-visible:ring-amber-400"
+          aria-label={isPaused ? "Play partner logos" : "Pause partner logos"}
+          onClick={() => setIsPaused((prev) => !prev)}
+        >
+          {isPaused ? "Play logos" : "Pause logos"}
+        </button>
+      </div>
       <div
-        ref={containerRef}
-        className="flex items-center gap-8 md:gap-14 lg:gap-16 xl:gap-20 2xl:gap-24"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => {
-          setIsPaused(false);
-          scheduleClose();
-        }}
-        role="region"
-        aria-label="Partner logos carousel"
+        className={`relative ${isPaused ? "overflow-x-auto" : "overflow-x-hidden"}`}
       >
-        {[...partners, ...partners].map((partner, index) => (
-          <motion.div
-            key={`${partner.id}-${index}`}
-            className="relative flex-shrink-0 group"
-            onMouseEnter={(e) =>
-              openTip(partner, e.currentTarget, `${partner.id}-${index}`)
-            }
-            onMouseLeave={scheduleClose}
-            whileHover={{ scale: 1.1 }}
-            transition={{ type: "spring", stiffness: 400 }}
-          >
-            <div
-              className={
-                partner.id === "celebrity-pink"
-                  ? "px-4 py-3 md:px-6 md:py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6"
-                  : "px-5 py-4 md:px-10 md:py-6 lg:px-12 lg:py-8 xl:px-14 xl:py-10"
-              }
-            >
-              <Image
-                src={partner.logo}
-                alt={partner.name}
-                className={
-                  partner.id === "celebrity-pink"
-                    ? LOGO_IMG_WIDE
-                    : LOGO_IMG_DEFAULT
-                }
-                fit="contain"
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
-        ))}
+        {tooltipBody}
+        {/* Gradient masks are decorative; leave controls and logos reachable. */}
+        {!isPaused && (
+          <>
+            <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-14 bg-gradient-to-r from-white to-transparent sm:w-24 md:w-32 lg:w-40" />
+            <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-14 bg-gradient-to-l from-white to-transparent sm:w-24 md:w-32 lg:w-40" />
+          </>
+        )}
+
+        {/* Logo Container */}
+        <div
+          ref={containerRef}
+          className="flex w-max items-center gap-8 md:gap-14 lg:gap-16 xl:gap-20 2xl:gap-24"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            scheduleClose();
+          }}
+          role="region"
+          aria-label="Partner logos carousel"
+        >
+          {(isPaused ? partners : [...partners, ...partners]).map(
+            (partner, index) => {
+              const isClone = index >= partners.length;
+              return (
+                <motion.div
+                  key={`${partner.id}-${index}`}
+                  className="relative flex-shrink-0 group"
+                  {...(isClone
+                    ? { "aria-hidden": "true" }
+                    : {
+                        role: "button",
+                        tabIndex: 0,
+                        "aria-label": `About ${partner.name}`,
+                        "aria-expanded":
+                          tip?.anchorKey === `${partner.id}-${index}`,
+                      })}
+                  onFocus={(e) => {
+                    if (!isClone) {
+                      setIsPaused(true);
+                      openTip(
+                        partner,
+                        e.currentTarget,
+                        `${partner.id}-${index}`,
+                      );
+                    }
+                  }}
+                  onBlur={scheduleClose}
+                  onClick={(e) => {
+                    if (!isClone) {
+                      setIsPaused(true);
+                      openTip(
+                        partner,
+                        e.currentTarget,
+                        `${partner.id}-${index}`,
+                      );
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (isClone) return;
+                    if (e.key === "Escape") setTip(null);
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openTip(
+                        partner,
+                        e.currentTarget,
+                        `${partner.id}-${index}`,
+                      );
+                    }
+                  }}
+                  onMouseEnter={(e) =>
+                    !isClone &&
+                    openTip(partner, e.currentTarget, `${partner.id}-${index}`)
+                  }
+                  onMouseLeave={scheduleClose}
+                  whileHover={{ scale: isClone ? 1 : 1.1 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                >
+                  <div
+                    className={
+                      partner.id === "celebrity-pink"
+                        ? "px-4 py-3 md:px-6 md:py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6"
+                        : "px-5 py-4 md:px-10 md:py-6 lg:px-12 lg:py-8 xl:px-14 xl:py-10"
+                    }
+                  >
+                    <Image
+                      src={partner.logo}
+                      alt={isClone ? "" : partner.name}
+                      className={
+                        partner.id === "celebrity-pink"
+                          ? LOGO_IMG_WIDE
+                          : LOGO_IMG_DEFAULT
+                      }
+                      fit="contain"
+                    />
+                  </div>
+                </motion.div>
+              );
+            },
+          )}
+        </div>
       </div>
     </div>
   );

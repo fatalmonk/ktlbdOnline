@@ -9,7 +9,13 @@ export const isRFQStepValid = (
       return formData.products.length > 0;
     }
     case 2: {
-      return formData.products.every((product) => product.quantity > 0);
+      return (
+        formData.products.length > 0 &&
+        formData.products.every(
+          (product) =>
+            Number.isInteger(product.quantity) && product.quantity > 0,
+        )
+      );
     }
     case 3: {
       return (
@@ -26,9 +32,10 @@ export const isRFQStepValid = (
     }
     case 5: {
       return (
-        formData.contact.name !== "" &&
-        formData.contact.email !== "" &&
-        formData.contact.phone !== ""
+        formData.contact.name.trim() !== "" &&
+        formData.contact.position.trim() !== "" &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contact.email.trim()) &&
+        formData.contact.phone.trim() !== ""
       );
     }
     case 6:

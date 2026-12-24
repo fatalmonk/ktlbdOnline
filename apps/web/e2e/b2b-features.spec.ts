@@ -168,42 +168,41 @@ test.describe("B2B Features E2E Tests", () => {
     test("should have updated navigation with new sections", async ({
       page,
     }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto("/");
-
-      // Verify Investor Relations exists
+      const nav = page.getByRole("navigation", {
+        name: "primary",
+        exact: true,
+      });
       await expect(
-        page.locator("nav").locator("text=/Investor Relations/i"),
+        nav.getByRole("button", { name: "Investors", exact: true }),
       ).toBeVisible();
-
-      // Verify Trust & Compliance exists
       await expect(
-        page.locator("nav").locator("text=/Trust.*Compliance/i"),
+        nav.getByRole("button", { name: "Compliance", exact: true }),
       ).toBeVisible();
     });
 
     test("should navigate to certifications from menu", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto("/");
-
-      // Open Trust & Compliance menu
-      await page.locator("text=/Trust.*Compliance/i").click();
-
-      // Click certifications link
-      await page.locator('a[href="/certifications"]').click();
-
-      // Should be on certifications page
+      await page
+        .getByRole("navigation", { name: "primary", exact: true })
+        .getByRole("button", { name: "Compliance", exact: true })
+        .hover();
+      await page
+        .getByRole("navigation", { name: "Compliance", exact: true })
+        .locator('a[href="/certifications"][role="menuitem"]')
+        .click();
       await expect(page).toHaveURL(/.*certifications/);
     });
 
-    test("should navigate to RFQ from Work With Us menu", async ({ page }) => {
+    test("should navigate to RFQ from header quote CTA", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto("/");
-
-      // Open Work With Us menu
-      await page.locator("text=/Work With Us/i").click();
-
-      // Click RFQ link
-      await page.locator('a[href="/rfq"]').click();
-
-      // Should be on RFQ page
+      await page
+        .locator("header:visible")
+        .getByRole("link", { name: "Get a Quote", exact: true })
+        .click();
       await expect(page).toHaveURL(/.*rfq/);
     });
   });

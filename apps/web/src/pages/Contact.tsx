@@ -88,7 +88,7 @@ const Contact = () => {
     {
       question: "What is your minimum order quantity (MOQ)?",
       answer:
-        "Our minimum order quantity is typically 5,000 units per style. However, MOQ may vary depending on the product type and customization requirements. Contact our sales team at sales@ktlbd.com or +8801734855403 for specific MOQ details and custom pricing.",
+        "Minimum order quantities vary by product type and customization requirements. Contact our sales team at sales@ktlbd.com or +8801734855403 for specific MOQ details and custom pricing.",
     },
     {
       question: "Do you have certifications for sustainable manufacturing?",
@@ -113,7 +113,7 @@ const Contact = () => {
     {
       question: "What are your business hours?",
       answer:
-        "Monday - Friday: 9:00 AM - 6:00 PM; Saturday: 9:00 AM - 2:00 PM; Sunday: Closed. For international clients, we are available via email 24/7 and respond within 24 hours.",
+        "Monday - Friday: 9:00 AM - 6:00 PM; Saturday: 9:00 AM - 2:00 PM; Sunday: Closed. International clients can also contact our sales team by email.",
     },
   ];
 

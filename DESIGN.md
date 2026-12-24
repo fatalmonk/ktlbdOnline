@@ -217,3 +217,7 @@ Black surface, muted blue lowercase wordmark, separate Google Business locations
 - Don't conflate bare primary teal, brand yellow, ticker yellow or investor gold.
 - Don't introduce speculative buyer claims, placeholder documents, false form success, stale-as-live market data or decorative certification/partner marks without verification.
 - Don't treat incomplete light-theme aliases, inherited CSS declarations or local uncommitted experiments as resolved design tokens.
+
+## Shell refinement overlay
+
+The baseline measurements above describe the pre-refinement snapshot, not a new approved palette. The shell candidate uses Catalogue, Compliance, Capabilities, Investors and About; the quote CTA opens a manual enquiry draft, not a confirmed submission. Both header variants reserve a 44px announcement ticker. The ticker has a real pause control and a stationary, scrollable track for reduced motion. The hero starts paused for reduced-motion users and stops rotation on interaction; the partner marquee has a visible pause/play control and a readable stationary list. Keep the original design-token authority and verify measured layout, contrast and actual delivery before release.
