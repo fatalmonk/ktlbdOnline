@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import type { KPI, IRFile, IRItem, Price } from "../../../ir/types";
+import type { KPI, IRFile, IRItem } from "../../../ir/types";
+import { useClosingQuote } from "@/ir/useClosingQuote";
+import { ClosingQuoteStatus } from "@/ir/ClosingQuoteStatus";
+import { DSE_KTL_SOURCE_URL, formatTaka } from "@/ir/closingQuote";
 import SEO from "../../../components/seo/SEO";
 import SubpageHeader from "../../../components/shared/SubpageHeader";
 
@@ -12,7 +15,7 @@ const formatDate = (value: string) =>
   }).format(new Date(value));
 
 const InvestorsOverview = () => {
-  const [price, setPrice] = useState<Price | null>(null);
+  const { quote: price, retry } = useClosingQuote();
   const [kpis, setKpis] = useState<KPI[]>([]);
   const [results, setResults] = useState<IRFile[]>([]);
   const [filings, setFilings] = useState<IRItem[]>([]);
@@ -22,16 +25,13 @@ const InvestorsOverview = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [priceRes, kpisRes, resultsRes, filingsRes, eventsRes] =
-          await Promise.all([
-            fetch("/data/ir/price.json"),
-            fetch("/data/ir/kpis.json"),
-            fetch("/data/ir/results.json"),
-            fetch("/data/ir/filings.json"),
-            fetch("/data/ir/events.json"),
-          ]);
+        const [kpisRes, resultsRes, filingsRes, eventsRes] = await Promise.all([
+          fetch("/data/ir/kpis.json"),
+          fetch("/data/ir/results.json"),
+          fetch("/data/ir/filings.json"),
+          fetch("/data/ir/events.json"),
+        ]);
 
-        if (priceRes.ok) setPrice(await priceRes.json());
         if (kpisRes.ok) setKpis(await kpisRes.json());
         if (resultsRes.ok) setResults(await resultsRes.json());
         if (filingsRes.ok) setFilings(await filingsRes.json());
@@ -130,7 +130,8 @@ const InvestorsOverview = () => {
               </h2>
               <p className="mt-4 text-caption leading-7 text-[var(--ir-muted)]">
                 Dated exchange and company disclosures. The share price is a
-                closing snapshot, not a live quote.
+                closing snapshot, not a live quote. The recorded close may be
+                out of date.
               </p>
               <a
                 className="mt-6 inline-block underline text-[var(--ir-text)]"
@@ -142,35 +143,16 @@ const InvestorsOverview = () => {
             <div className="relative ir-pattern rounded-md">
               <div className="relative z-10 text-right p-6 md:p-8">
                 <div className="text-h1 leading-[0.95] font-extrabold tracking-[-0.01em] text-[var(--ir-text)] md:text-[12rem]">
-                  {price ? (
-                    <>
-                      <span className="align-top text-3xl mr-1">
-                        {price.currency === "BDT"
-                          ? "৳"
-                          : price.currency === "USD"
-                            ? "$"
-                            : ""}
-                      </span>
-                      {price.value.toFixed(2)}
-                    </>
-                  ) : (
-                    "—"
-                  )}
+                  {price ? formatTaka(price.value) : "—"}
                 </div>
                 <div className="mt-2 text-sm text-[var(--ir-muted)]">
-                  {price && (
-                    <>
-                      {price.symbol} ·{" "}
-                      {price.sourceUrl ? (
-                        <a className="underline" href={price.sourceUrl}>
-                          {price.source} close
-                        </a>
-                      ) : (
-                        "Closing price"
-                      )}{" "}
-                      · {formatDate(price.asOf)}
-                    </>
-                  )}
+                  KTL ·{" "}
+                  <a className="underline" href={DSE_KTL_SOURCE_URL}>
+                    DSE listing
+                  </a>
+                  <div>
+                    <ClosingQuoteStatus quote={price} retry={retry} />
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,41 +1,14 @@
-import { useEffect, useState } from "react";
-import type { Price } from "@/ir/types";
 import { Link } from "react-router-dom";
-
-import { STOCKNOW_KTL_URL, STOCK_EXCHANGES } from "@/lib/constants";
+import {
+  DSE_KTL_SOURCE_URL,
+  formatTaka as taka,
+  formatQuoteMovement,
+  formatQuoteVolume,
+} from "@/ir/closingQuote";
+import { useClosingQuote } from "@/ir/useClosingQuote";
+import { ClosingQuoteStatus } from "@/ir/ClosingQuoteStatus";
 import { cn } from "@/lib/utils";
 import { BoardCommunicationLeftColumn } from "@/pages/company/governance/BoardCommunicationLeftColumn";
-
-const quoteDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Dhaka",
-});
-
-const stockVolume = new Intl.NumberFormat("en-GB");
-
-function readQuote(data: unknown): Price {
-  if (!data || typeof data !== "object") throw new Error("Missing quote");
-  const quote = data as Partial<Price>;
-  if (
-    quote.symbol !== "KTL" ||
-    quote.currency !== "BDT" ||
-    quote.source !== "DSE" ||
-    typeof quote.value !== "number" ||
-    !Number.isFinite(quote.value) ||
-    quote.value <= 0 ||
-    typeof quote.asOf !== "string" ||
-    !Number.isFinite(Date.parse(quote.asOf))
-  ) {
-    throw new Error("Invalid quote");
-  }
-  return quote as Price;
-}
-
-const taka = (value: number) => `৳${value.toFixed(2)}`;
-const signed = (value: number, unit = "") =>
-  `${value < 0 ? "−" : value > 0 ? "+" : ""}${unit}${Math.abs(value).toFixed(2)}`;
 
 function MetricCell({
   label,
@@ -71,42 +44,17 @@ function MetricCell({
 }
 
 const InvestorMetricsContent = () => {
-  // Shares one dated quote with the Investor Overview. No separate hardcoded
-  // fallback: if the snapshot cannot load, do not show an old quote.
-  const [quote, setQuote] = useState<Price | null | undefined>(undefined);
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetch("/data/ir/price.json", { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Quote unavailable");
-        return readQuote(await response.json());
-      })
-      .then((data) => {
-        if (!controller.signal.aborted) setQuote(data);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setQuote(null);
-      });
-    return () => controller.abort();
-  }, []);
-
-  const change = quote?.change;
-  const percent = quote?.changePercent;
-  const hasChange = Number.isFinite(change) && Number.isFinite(percent);
-  const movement =
-    hasChange && change !== undefined && percent !== undefined
-      ? `${signed(change, "৳")} (${signed(percent)}%)`
-      : "—";
-  const movementColor = !hasChange
-    ? undefined
-    : (change ?? 0) < 0
-      ? "text-status-danger"
-      : (change ?? 0) > 0
-        ? "text-green-700"
-        : undefined;
+  const { quote, retry } = useClosingQuote();
+  const movement = formatQuoteMovement(quote);
+  const movementColor =
+    movement === undefined
+      ? undefined
+      : (quote?.change ?? 0) < 0
+        ? "text-status-danger"
+        : (quote?.change ?? 0) > 0
+          ? "text-green-700"
+          : undefined;
   const range = quote?.weekRange52;
-  const hasRange =
-    range && Number.isFinite(range.low) && Number.isFinite(range.high);
   const volume = quote?.volume;
 
   return (
@@ -177,57 +125,38 @@ const InvestorMetricsContent = () => {
                           movementColor,
                         )}
                       >
-                        {hasChange ? movement : null}
+                        {movement ?? null}
                       </p>
-                      <p
-                        className="text-xs leading-normal text-neutral-500 sm:text-sm"
-                        aria-live="polite"
-                      >
-                        {quote ? (
-                          <>
-                            Close ·{" "}
-                            <time dateTime={quote.asOf}>
-                              {quoteDate.format(new Date(quote.asOf))}
-                            </time>
-                          </>
-                        ) : quote === undefined ? (
-                          "Loading closing quote…"
-                        ) : (
-                          "Closing quote unavailable"
-                        )}
+                      <p className="text-xs leading-normal text-neutral-500 sm:text-sm">
+                        <ClosingQuoteStatus quote={quote} retry={retry} />
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 sm:mt-5">
                     <p className="text-xs leading-relaxed text-neutral-500 sm:text-sm md:text-base">
-                      Dated exchange snapshot, not a live quote.
+                      Dated exchange snapshot, not a live quote. The recorded
+                      close may be out of date.
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium sm:text-base">
                       <a
-                        href={STOCK_EXCHANGES.dse.url}
+                        href={DSE_KTL_SOURCE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-accent-600 underline-offset-2 transition-colors hover:text-accent-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/35"
-                        aria-label={`Official ${STOCK_EXCHANGES.dse.name} listing for KTL (opens in new tab)`}
+                        aria-label="Official DSE listing for KTL (opens in new tab)"
                       >
-                        {STOCK_EXCHANGES.dse.shortName} listing
+                        DSE listing
                         <span aria-hidden className="ml-0.5">
                           ↗
                         </span>
                       </a>
-                      <a
-                        href={STOCKNOW_KTL_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-accent-600 underline-offset-2 transition-colors hover:text-accent-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/35"
-                        aria-label="Live quote and charts for KTL on StockNow, third-party site (opens in new tab)"
+                      <Link
+                        to="/investors/stock"
+                        className="text-accent-600 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2"
                       >
-                        Live quote · StockNow
-                        <span aria-hidden className="ml-0.5">
-                          ↗
-                        </span>
-                      </a>
+                        Stock information
+                      </Link>
                     </p>
                   </div>
                 </div>
@@ -240,22 +169,20 @@ const InvestorMetricsContent = () => {
                         volume !== undefined &&
                         Number.isSafeInteger(volume) &&
                         volume >= 0
-                          ? stockVolume.format(volume)
+                          ? formatQuoteVolume(volume)
                           : "—"
                       }
                     />
                     <MetricCell
                       label="Change"
-                      value={movement}
+                      value={movement ?? "—"}
                       truncateValue={false}
                       valueClassName={movementColor}
                     />
                     <MetricCell
                       label="52 Week Range"
                       value={
-                        hasRange
-                          ? `${taka(range.low)} – ${taka(range.high)}`
-                          : "—"
+                        range ? `${taka(range.low)} – ${taka(range.high)}` : "—"
                       }
                       truncateValue={false}
                     />
