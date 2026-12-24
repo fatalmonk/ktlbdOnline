@@ -99,7 +99,10 @@ const CorporateStaticHeader: React.FC<CorporateStaticHeaderProps> = ({
         onClick={(e) => {
           e.preventDefault();
           const main = document.getElementById("main-content");
-          if (main) main.scrollIntoView({ behavior: "smooth" });
+          if (main) {
+            main.focus({ preventScroll: true });
+            main.scrollIntoView({ behavior: "instant", block: "start" });
+          }
         }}
       >
         Skip to main content

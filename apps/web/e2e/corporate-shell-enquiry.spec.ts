@@ -140,3 +140,27 @@ test("announcement ticker pause and play controls change actual animation", asyn
     .poll(() => track.evaluate((el) => getComputedStyle(el).animationPlayState))
     .toBe("running");
 });
+
+for (const path of ["/", "/rfq"]) {
+  for (const width of [390, 1440]) {
+    test(`keyboard skip link bypasses the header on ${path} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.locator("main").getByRole("heading").first().waitFor();
+      const skip = page.getByRole("link", { name: "Skip to main content" });
+      await page.keyboard.press("Tab");
+      await expect(skip).toBeFocused();
+      await page.keyboard.press("Enter");
+      const main = page.locator("main#main-content");
+      await expect(main).toBeFocused({ timeout: 1500 });
+      await expect(page.locator("#main-content")).toHaveCount(1);
+      await page.keyboard.press("Tab");
+      expect(
+        await main.evaluate((el) => el.contains(document.activeElement)),
+      ).toBe(true);
+    });
+  }
+}
