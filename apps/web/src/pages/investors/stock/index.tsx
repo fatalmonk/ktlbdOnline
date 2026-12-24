@@ -1,17 +1,52 @@
+import { Link } from "react-router-dom";
 import SEO from "../../../components/seo/SEO";
 import SubpageHeader from "../../../components/shared/SubpageHeader";
+import { useClosingQuote } from "@/ir/useClosingQuote";
+import { ClosingQuoteStatus } from "@/ir/ClosingQuoteStatus";
+import {
+  DSE_KTL_SOURCE_URL,
+  formatTaka,
+  formatQuoteMovement,
+  formatQuoteVolume,
+} from "@/ir/closingQuote";
 
 const StockPage = () => {
+  const { quote, retry } = useClosingQuote();
+  const range = quote?.weekRange52;
+  const metrics = [
+    [
+      "Trading volume",
+      quote?.volume === undefined ? undefined : formatQuoteVolume(quote.volume),
+    ],
+    ["Daily change", formatQuoteMovement(quote)],
+    [
+      "Prior close",
+      quote?.priorClose === undefined
+        ? undefined
+        : formatTaka(quote.priorClose),
+    ],
+    [
+      "52-week range",
+      range
+        ? `${formatTaka(range.low)} – ${formatTaka(range.high)}`
+        : undefined,
+    ],
+    [
+      "Market cap",
+      quote?.marketCapMn === undefined
+        ? undefined
+        : `৳${formatQuoteVolume(quote.marketCapMn)} million`,
+    ],
+  ];
   return (
     <>
       <SEO
         title="Stock Information"
-        description="KTL stock information, share prices, market data, and investor resources. Stay updated with Kattali Textile Limited's financial performance."
+        description="KTL's dated closing share-price snapshot and investor resources."
         keywords={[
           "stock information",
           "KTL shares",
-          "share price",
-          "market data",
+          "closing price",
           "investor information",
         ]}
       />
@@ -23,83 +58,91 @@ const StockPage = () => {
         ]}
         pageTitle="Stock Data"
       />
-      <section className="min-h-screen bg-white text-black">
-        <div className="container mx-auto px-4 py-16">
-          <div className="max-w-4xl mx-auto">
-            <p className="text-lg text-neutral-800 mb-8">
-              Stay updated with Kattali Textile Limited's stock performance,
-              share prices, and market data. Access real-time information and
-              investor resources.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4">Current Price</h3>
-                <div className="text-3xl font-bold text-primary mb-2">
-                  ৳9.60
-                </div>
-                <p className="text-neutral-800">
-                  DSE: Z | as of April 2, 2026 3:10 PM BST
+      <section className="bg-neutral-50 py-12 text-neutral-900 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <section
+            aria-label="Stock closing snapshot"
+            className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+          >
+            <div className="flex flex-col gap-6 bg-slate-900 px-6 py-8 text-white sm:flex-row sm:items-start sm:justify-between sm:px-10">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold uppercase tracking-widest text-amber-300">
+                  KTL · DSE{quote?.category ? ` · ${quote.category}` : ""}
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold leading-tight">
+                  Kattali Textile Limited
+                </h2>
+                <p className="mt-2 text-base text-slate-300">
+                  Bangladeshi taka (BDT)
                 </p>
               </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4">Trading Volume</h3>
-                <div className="text-2xl font-bold text-black mb-2">
-                  283,798
-                </div>
-                <p className="text-neutral-800">Change: -0.20 (-2.04%)</p>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4">Market Cap</h3>
-                <div className="text-2xl font-bold text-black mb-2">
-                  ৳1,139.791M
-                </div>
-                <p className="text-neutral-800">Based on current share price</p>
-              </div>
-
-              <div className="bg-neutral-50 p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4">52-Week Range</h3>
-                <div className="text-lg font-semibold text-black mb-2">
-                  ৳8.50 - ৳14.70
-                </div>
-                <p className="text-neutral-800">High and low prices</p>
+              <div className="shrink-0 sm:text-right">
+                <p className="text-sm font-medium text-slate-300">
+                  Recorded closing price
+                </p>
+                <p className="mt-2 text-5xl font-bold tabular-nums">
+                  {quote ? formatTaka(quote.value) : "—"}
+                </p>
+                <p className="mt-2 text-base text-slate-200">
+                  <ClosingQuoteStatus quote={quote} retry={retry} />
+                </p>
               </div>
             </div>
-
-            <div className="mt-12 bg-primary/10 p-8 rounded-lg">
-              <h3 className="text-2xl font-bold text-black mb-4">
-                Investor Resources
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <h4 className="font-semibold text-black mb-2">
-                    Financial Reports
-                  </h4>
-                  <ul className="space-y-1 text-neutral-800">
-                    <li>• Quarterly Reports</li>
-                    <li>• Annual Reports</li>
-                    <li>• PSI Reports</li>
-                  </ul>
+            <dl className="grid grid-cols-1 gap-px bg-neutral-200 sm:grid-cols-2 lg:grid-cols-3">
+              {metrics.map(([label, amount]) => (
+                <div key={label} className="min-w-0 bg-white px-6 py-5">
+                  <dt className="text-sm font-semibold uppercase tracking-wide text-neutral-600">
+                    {label}
+                  </dt>
+                  <dd className="mt-2 break-words text-xl font-semibold tabular-nums text-neutral-900">
+                    {amount ??
+                      (quote === undefined
+                        ? "Loading…"
+                        : "Unavailable in snapshot")}
+                  </dd>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-black mb-2">
-                    Investor Relations
-                  </h4>
-                  <ul className="space-y-1 text-neutral-800">
-                    <li>• Contact Information</li>
-                    <li>• Investor Presentations</li>
-                    <li>• Corporate Governance</li>
-                  </ul>
-                </div>
-              </div>
+              ))}
+            </dl>
+            <div className="space-y-3 border-t border-neutral-200 px-6 py-6 text-base text-neutral-700 sm:px-10">
+              <p>
+                Dated exchange snapshot, not a live quote. The recorded close
+                may be out of date.
+              </p>
+              <a
+                href={DSE_KTL_SOURCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center font-semibold text-accent-600 underline underline-offset-2"
+              >
+                DSE listing (opens in new tab)
+              </a>
             </div>
-          </div>
+          </section>
+          <section className="mt-10 rounded-xl border border-neutral-200 bg-white p-6">
+            <h2 className="text-2xl font-semibold">Investor Resources</h2>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {[
+                ["Investor overview", "/investors"],
+                ["Annual reports", "/investors/reports/annual"],
+                ["Quarterly reports", "/investors/reports/quarterly"],
+                ["Price sensitive information", "/investors/reports/psi"],
+                ["Investor contacts", "/investors/contacts"],
+                ["Corporate governance", "/company/governance"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link
+                    to={href}
+                    className="inline-flex min-h-[44px] items-center text-base font-semibold text-accent-600 underline underline-offset-2"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
     </>
   );
 };
-
 export default StockPage;
