@@ -21,7 +21,12 @@ const PSIReportsPage = () => {
             intro="Meeting notices and shareholder forms from Kattali Textile Limited."
           />
           <section aria-labelledby="agm-notices">
-            <h2 id="agm-notices" className="mb-4 font-heading text-2xl font-bold tracking-tight">AGM Notices</h2>
+            <h2
+              id="agm-notices"
+              className="mb-4 font-heading text-2xl font-bold tracking-tight"
+            >
+              AGM Notices
+            </h2>
             <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
               <li>
                 <InvestorDocument
