@@ -1,6 +1,11 @@
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useState, useEffect, useMemo, Suspense } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { createLazyIcon } from "@/lib/lucide-icons";
+import {
+  buildSiteSearchEntries,
+  NAVIGATION_ITEMS,
+  searchSiteEntries,
+} from "@/modules/navigation/data/navigation";
 
 const Search = createLazyIcon("Search");
 const Filter = createLazyIcon("Filter");
@@ -49,9 +54,14 @@ const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
+  const siteEntries = useMemo(
+    () => buildSiteSearchEntries(NAVIGATION_ITEMS),
+    [],
+  );
+
   useEffect(() => {
     const q = searchParams.get("q");
-    if (q) setSearchQuery(q);
+    setSearchQuery(q ?? "");
   }, [searchParams]);
 
   useEffect(() => {
@@ -69,6 +79,12 @@ const Blog = () => {
 
     fetchBlogData();
   }, []);
+
+  const matchingSitePages = useMemo(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return [];
+    return searchSiteEntries(trimmed, siteEntries, 8);
+  }, [searchQuery, siteEntries]);
 
   const filteredPosts = blogData?.posts.filter((post) => {
     const matchesSearch =
@@ -191,8 +207,36 @@ const Blog = () => {
           </div>
         </section>
 
-        {/* Blog Posts */}
+        {/* Blog Posts & Matching Site Pages */}
         <section className="container mx-auto px-4 py-12">
+          {matchingSitePages.length > 0 && (
+            <div className="mb-12" aria-labelledby="matching-site-pages">
+              <h2
+                id="matching-site-pages"
+                className="font-heading font-bold text-h4 text-neutral-950 mb-4"
+              >
+                Matching Site Pages
+              </h2>
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {matchingSitePages.map((entry) => (
+                  <li key={entry.href}>
+                    <Link
+                      to={entry.href}
+                      className="flex flex-col rounded-lg border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                    >
+                      <span className="text-overline text-neutral-600">
+                        {entry.section}
+                      </span>
+                      <span className="mt-1 font-heading text-body font-semibold text-neutral-950">
+                        {entry.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {filteredPosts && filteredPosts.length > 0 ? (
             <div className="space-y-12">
               {/* Featured Posts */}
@@ -225,13 +269,14 @@ const Blog = () => {
                 </div>
               )}
             </div>
-          ) : (
+          ) : matchingSitePages.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-neutral-500 text-lg">
-                No articles found matching your criteria.
+              <p className="text-neutral-600 text-body">
+                No pages or articles found matching &ldquo;{searchQuery.trim()}
+                &rdquo;.
               </p>
             </div>
-          )}
+          ) : null}
         </section>
       </div>
     </>

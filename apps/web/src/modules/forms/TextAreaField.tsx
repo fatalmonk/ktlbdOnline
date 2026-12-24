@@ -25,14 +25,21 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
   rows = 5,
   className = "",
 }) => {
+  const errorId = `${id}-error`;
+
   return (
     <div className={className}>
       {label && (
         <label
           htmlFor={id}
-          className="block text-sm font-medium text-white mb-2"
+          className="mb-2 block text-caption font-semibold text-white"
         >
-          {label} {required && <span className="text-red-400">*</span>}
+          {label}{" "}
+          {required && (
+            <span className="text-red-300" aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
       <textarea
@@ -41,13 +48,19 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
         value={value}
         onChange={onChange}
         rows={rows}
-        className={`w-full px-4 py-3 md:py-3 bg-white/10 border ${
-          error ? "border-red-500" : "border-white/20"
-        } rounded-lg text-white placeholder-white/50 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/50 transition-all resize-none text-base md:text-sm ${className}`}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full resize-y rounded-lg border bg-neutral-950/80 px-4 py-3.5 text-body leading-relaxed text-white placeholder:text-neutral-300/75 transition-all focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400/60 ${
+          error ? "border-red-400" : "border-white/30 hover:border-white/45"
+        }`}
         placeholder={placeholder}
-        style={{ fontSize: "16px" }}
       />
-      {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-caption text-red-300">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

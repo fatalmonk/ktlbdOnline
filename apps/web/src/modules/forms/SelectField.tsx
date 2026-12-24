@@ -23,14 +23,21 @@ const SelectField: React.FC<SelectFieldProps> = ({
   error,
   className = "",
 }) => {
+  const errorId = `${id}-error`;
+
   return (
     <div className={className}>
       {label && (
         <label
           htmlFor={id}
-          className="block text-sm font-medium text-white mb-2"
+          className="mb-2 block text-caption font-semibold text-white"
         >
-          {label} {required && <span className="text-red-400">*</span>}
+          {label}{" "}
+          {required && (
+            <span className="text-red-300" aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
       <select
@@ -38,22 +45,28 @@ const SelectField: React.FC<SelectFieldProps> = ({
         name={name}
         value={value}
         onChange={onChange}
-        className={`w-full px-4 py-3 md:py-3 bg-white/10 border ${
-          error ? "border-red-500" : "border-white/20"
-        } rounded-lg text-white focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/50 transition-all text-base md:text-sm ${className}`}
-        style={{ fontSize: "16px" }}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full rounded-lg border bg-neutral-950/80 px-4 py-3.5 text-body leading-snug text-white transition-all focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400/60 ${
+          error ? "border-red-400" : "border-white/30 hover:border-white/45"
+        }`}
       >
         {options.map((option) => (
           <option
             key={option.value}
             value={option.value}
-            className="bg-neutral-900"
+            className="bg-neutral-900 text-white"
           >
             {option.label}
           </option>
         ))}
       </select>
-      {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="mt-2 text-caption text-red-300">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

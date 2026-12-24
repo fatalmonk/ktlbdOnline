@@ -147,3 +147,165 @@ export function flattenNavLinks(items: NavItem[]): NavLinkItem[] {
   }
   return out;
 }
+
+export type SiteSearchEntry = {
+  label: string;
+  href: string;
+  section: string;
+  keywords: string[];
+};
+
+const EXTRA_SEARCH_KEYWORDS: Record<string, string[]> = {
+  "/products": [
+    "catalogue",
+    "apparel",
+    "garments",
+    "manufacturing",
+    "denim",
+    "knitwear",
+    "swimwear",
+  ],
+  "/products/denims": ["denim", "jeans", "indigo", "woven", "bottoms"],
+  "/products/knitwear": ["knit", "t-shirt", "polo", "fleece", "jersey"],
+  "/products/swimwear": ["swim", "beachwear", "boardshorts", "activewear"],
+  "/products/kids": ["children", "childrenswear", "youth", "kids"],
+  "/investors": [
+    "investor",
+    "investors",
+    "ir",
+    "shareholder",
+    "financial",
+    "dse",
+    "stock",
+    "results",
+  ],
+  "/investors/stock": [
+    "share price",
+    "ticker",
+    "dse",
+    "ktl",
+    "stock",
+    "investor",
+  ],
+  "/investors/reports/quarterly": [
+    "q1",
+    "quarterly",
+    "unaudited",
+    "financial statements",
+    "investor",
+  ],
+  "/investors/reports/annual": [
+    "annual report",
+    "audited",
+    "financial statements",
+    "investor",
+  ],
+  "/investors/reports/psi": [
+    "psi",
+    "agm",
+    "notice",
+    "proxy",
+    "price sensitive",
+    "disclosure",
+    "investor",
+  ],
+  "/investors/contacts": [
+    "ir contact",
+    "company secretary",
+    "shareholder",
+    "investor",
+  ],
+  "/company/our-story": [
+    "about",
+    "history",
+    "company",
+    "kattali",
+    "chattogram",
+  ],
+  "/company/leadership": [
+    "board",
+    "directors",
+    "management",
+    "leadership",
+    "company",
+  ],
+  "/company/governance": [
+    "corporate governance",
+    "compliance",
+    "committee",
+    "company",
+  ],
+  "/facilities/rmg": ["factory", "garment", "sewing", "production", "rmg"],
+  "/facilities/washing": ["laundry", "denim wash", "wet process", "etp"],
+  "/sustainability": [
+    "esg",
+    "environment",
+    "compliance",
+    "green",
+    "responsibility",
+  ],
+  "/contact": ["email", "phone", "address", "inquiry", "rfq", "quote"],
+};
+
+/** Deduplicated site-wide search entries derived from primary navigation. */
+export function buildSiteSearchEntries(
+  items: NavItem[] = NAVIGATION_ITEMS,
+): SiteSearchEntry[] {
+  const seen = new Set<string>();
+  const entries: SiteSearchEntry[] = [];
+
+  for (const item of items) {
+    if (item.type === "link") {
+      if (!seen.has(item.href)) {
+        seen.add(item.href);
+        entries.push({
+          label: item.name,
+          href: item.href,
+          section: item.name,
+          keywords: EXTRA_SEARCH_KEYWORDS[item.href] ?? [],
+        });
+      }
+      continue;
+    }
+
+    for (const col of item.columns) {
+      for (const link of col.links) {
+        if (seen.has(link.href)) continue;
+        seen.add(link.href);
+        entries.push({
+          label: link.label,
+          href: link.href,
+          section: item.name,
+          keywords: EXTRA_SEARCH_KEYWORDS[link.href] ?? [],
+        });
+      }
+    }
+  }
+
+  return entries;
+}
+
+/** Match site pages against a user search query (label, section, path, keywords). */
+export function searchSiteEntries(
+  query: string,
+  entries: SiteSearchEntry[] = buildSiteSearchEntries(),
+  limit = 8,
+): SiteSearchEntry[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return entries.slice(0, Math.min(limit, 6));
+  const tokens = q.split(/\s+/).filter(Boolean);
+
+  return entries
+    .filter((entry) => {
+      const haystack = [
+        entry.label,
+        entry.section,
+        entry.href,
+        ...entry.keywords,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return tokens.every((token) => haystack.includes(token));
+    })
+    .slice(0, limit);
+}

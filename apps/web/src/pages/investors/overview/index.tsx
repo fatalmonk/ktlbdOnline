@@ -218,8 +218,13 @@ const InvestorsOverview = () => {
                   {f.period === "quarter" ? "Quarter ended" : "Year ended"}{" "}
                   {formatDate(f.date)}
                 </div>
+                {f.note && (
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+                    {f.note}
+                  </p>
+                )}
                 <a className="mt-3 inline-flex underline" href={f.href}>
-                  Download PDF
+                  {f.ctaLabel ?? "Open PDF"}
                 </a>
               </li>
             ))}

@@ -4,18 +4,22 @@
     "href": "/investor-documents/ktl-22nd-23rd-agm-notice.pdf#page=2",
     "kind": "pdf",
     "date": "2026-09-30",
-    "period": "quarter"
+    "period": "quarter",
+    "note": "Included on pages 2–5 of the 8 December 2026 AGM Venue Change & Q1 FY2026–27 disclosure bundle (PDF).",
+    "ctaLabel": "Open PDF (pages 2–5)"
   },
   {
     "title": "Audited Financial Statements · FY2025–26",
     "href": "/investor-documents/ktl-2026-audit-report.pdf",
     "kind": "pdf",
-    "date": "2026-06-30"
+    "date": "2026-06-30",
+    "ctaLabel": "Open PDF"
   },
   {
     "title": "Annual Report · FY2024–25",
     "href": "/investor-documents/ktl-annual-report-2024-25.pdf",
     "kind": "pdf",
-    "date": "2025-06-30"
+    "date": "2025-06-30",
+    "ctaLabel": "Open PDF"
   }
 ]

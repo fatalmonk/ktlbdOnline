@@ -5,6 +5,8 @@ export type IRFile = {
   date: string;
   size?: string;
   period?: "quarter" | "year";
+  note?: string;
+  ctaLabel?: string;
 };
 export type IRItem = {
   title: string;

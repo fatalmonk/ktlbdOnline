@@ -116,28 +116,36 @@ const ContactForm: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-2xl">
-      <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-8 shadow-2xl">
-        <h2 className="text-2xl font-heading font-bold text-white mb-6">
+    <div className="w-full max-w-[76rem]">
+      <div className="rounded-xl border border-white/20 bg-neutral-900/80 p-6 shadow-2xl backdrop-blur-sm sm:p-10">
+        <h2 className="mb-2 font-heading text-h4 font-bold text-white">
           Send us a message
         </h2>
+        <p className="mb-8 text-caption text-neutral-300">
+          Fields marked with <span className="text-red-300">*</span> are
+          required.
+        </p>
 
         {status === "success" && (
-          <div className="mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-lg flex items-start gap-3">
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-6 flex items-start gap-3 rounded-lg border border-green-400/60 bg-green-500/20 p-4"
+          >
             <Suspense
-              fallback={<div className="w-5 h-5 flex-shrink-0 mt-0.5" />}
+              fallback={<div className="mt-0.5 h-5 w-5 flex-shrink-0" />}
             >
               <CheckCircle
-                className="text-green-400 flex-shrink-0 mt-0.5"
+                className="mt-0.5 flex-shrink-0 text-green-300"
                 size={20}
               />
             </Suspense>
             <div>
-              <p className="text-green-100 font-medium">
+              <p className="text-body font-semibold text-green-100">
                 Message sent successfully!
               </p>
-              <p className="text-green-200/80 text-sm mt-1">
-                We'll get back to you as soon as possible.
+              <p className="mt-1 text-caption text-green-100/90">
+                We&apos;ll get back to you as soon as possible.
               </p>
             </div>
           </div>
@@ -145,13 +153,14 @@ const ContactForm: React.FC = () => {
 
         {status === "error" && <FormError message={errorMessage} />}
 
-        <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {/* Name and Email Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <TextField
               id="name"
               name="name"
               type="text"
+              autoComplete="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="Your name"
@@ -163,6 +172,7 @@ const ContactForm: React.FC = () => {
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="your@email.com"
@@ -173,11 +183,12 @@ const ContactForm: React.FC = () => {
           </div>
 
           {/* Company and Phone Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <TextField
               id="company"
               name="company"
               type="text"
+              autoComplete="organization"
               value={formData.company}
               onChange={handleChange}
               placeholder="Your company"
@@ -188,6 +199,7 @@ const ContactForm: React.FC = () => {
               id="phone"
               name="phone"
               type="tel"
+              autoComplete="tel"
               value={formData.phone}
               onChange={handleChange}
               placeholder="+880 XXX XXX XXX"
@@ -224,7 +236,7 @@ const ContactForm: React.FC = () => {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full min-h-[48px] bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-black font-semibold py-3 px-6 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl text-base md:text-sm"
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 py-3.5 text-body font-semibold text-black shadow-lg transition-all duration-200 hover:bg-primary-400 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 active:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === "loading" ? (
               <>
