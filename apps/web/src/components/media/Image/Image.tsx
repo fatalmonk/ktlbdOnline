@@ -42,10 +42,21 @@ const Image: React.FC<ImageProps> = ({
   onLoad,
   onError,
 }) => {
+  // React 18 recognizes the lowercase DOM attribute; the spread also
+  // avoids the mismatched React JSX type declaration for this hint.
+  const fetchPriorityAttribute = {
+    fetchpriority: priority || eager ? "high" : "low",
+  };
   const [isLoaded, setIsLoaded] = useState(false);
   // For priority/eager images, set isInView immediately to start loading
   const [isInView, setIsInView] = useState(eager || priority);
   const [hasError, setHasError] = useState(false);
+  const [optimizedFallback, setOptimizedFallback] = useState({
+    source: src,
+    stage: 0,
+  });
+  const fallbackStage =
+    optimizedFallback.source === src ? optimizedFallback.stage : 0;
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -78,8 +89,10 @@ const Image: React.FC<ImageProps> = ({
     // Normalize path - handle both /assets/ and ./assets/
     const normalizedPath = imagePath.replace(/^\.\//, "/").replace(/^\/?/, "/");
 
-    // Remove /assets/ prefix - use start anchor to avoid partial matches
-    const pathWithoutAssets = normalizedPath.replace(/^\/assets\//, "");
+    // Remove /assets/ or /assets-optimized/ prefix - use start anchor to avoid partial matches
+    const pathWithoutAssets = normalizedPath
+      .replace(/^\/assets-optimized\//, "")
+      .replace(/^\/assets\//, "");
 
     // Remove file extension
     const pathWithoutExt = pathWithoutAssets.replace(
@@ -252,7 +265,7 @@ const Image: React.FC<ImageProps> = ({
           height={height}
           loading={priority || eager ? "eager" : "lazy"}
           decoding="async"
-          fetchpriority={priority || eager ? "high" : "low"}
+          {...fetchPriorityAttribute}
           onLoad={handleLoad}
           onError={handleError}
           sizes={finalSizes}
@@ -268,8 +281,8 @@ const Image: React.FC<ImageProps> = ({
         return (
           <div
             ref={containerRef}
-            className={`${containerClassName} ${aspectRatio !== "auto" ? `aspect-[${aspectRatio}]` : ""}`}
-            style={aspectRatio === "auto" ? { width, height } : undefined}
+            className={containerClassName}
+            style={aspectRatio === "auto" ? { width, height } : { aspectRatio }}
           >
             {img}
           </div>
@@ -291,7 +304,7 @@ const Image: React.FC<ImageProps> = ({
           height={height}
           loading={priority || eager ? "eager" : "lazy"}
           decoding="async"
-          fetchpriority={priority || eager ? "high" : "low"}
+          {...fetchPriorityAttribute}
           onLoad={handleLoad}
           onError={handleError}
           sizes={finalSizes}
@@ -307,8 +320,8 @@ const Image: React.FC<ImageProps> = ({
         return (
           <div
             ref={containerRef}
-            className={`${containerClassName} ${aspectRatio !== "auto" ? `aspect-[${aspectRatio}]` : ""}`}
-            style={aspectRatio === "auto" ? { width, height } : undefined}
+            className={containerClassName}
+            style={aspectRatio === "auto" ? { width, height } : { aspectRatio }}
           >
             {img}
           </div>
@@ -330,7 +343,7 @@ const Image: React.FC<ImageProps> = ({
           height={height}
           loading={priority || eager ? "eager" : "lazy"}
           decoding="async"
-          fetchpriority={priority || eager ? "high" : "low"}
+          {...fetchPriorityAttribute}
           onLoad={handleLoad}
           onError={handleError}
           sizes={finalSizes}
@@ -345,8 +358,8 @@ const Image: React.FC<ImageProps> = ({
         return (
           <div
             ref={containerRef}
-            className={`${containerClassName} ${aspectRatio !== "auto" ? `aspect-[${aspectRatio}]` : ""}`}
-            style={aspectRatio === "auto" ? { width, height } : undefined}
+            className={containerClassName}
+            style={aspectRatio === "auto" ? { width, height } : { aspectRatio }}
           >
             {img}
           </div>
@@ -369,7 +382,7 @@ const Image: React.FC<ImageProps> = ({
         height={height}
         loading={priority || eager ? "eager" : "lazy"}
         decoding="async"
-        fetchpriority={priority || eager ? "high" : "low"}
+        {...fetchPriorityAttribute}
         onLoad={handleLoad}
         onError={handleError}
         sizes={finalSizes}
@@ -385,8 +398,8 @@ const Image: React.FC<ImageProps> = ({
       return (
         <div
           ref={containerRef}
-          className={`${containerClassName} ${aspectRatio !== "auto" ? `aspect-[${aspectRatio}]` : ""}`}
-          style={aspectRatio === "auto" ? { width, height } : undefined}
+          className={containerClassName}
+          style={aspectRatio === "auto" ? { width, height } : { aspectRatio }}
         >
           {img}
         </div>
@@ -399,59 +412,45 @@ const Image: React.FC<ImageProps> = ({
   // For priority/eager images, always render immediately
   const shouldRender = isInView || priority || eager;
 
-  // Optimized image rendering (with AVIF and WebP support and responsive variants)
+  // Optimized image rendering (with WebP support and responsive variants)
   // Wrap in relative container for proper positioning of placeholder/error states
   const pictureWrapper = (
     <div ref={containerRef} className={`${containerClassName} relative`}>
       <picture className={`${className} block`}>
-        {/* AVIF source with responsive sizes - best format */}
-        {shouldRender && srcSet && (
-          <source
-            type="image/avif"
-            srcSet={srcSet.webp.replace(/\.webp/g, ".avif")}
-            sizes={finalSizes}
-          />
-        )}
-        {/* WebP source with responsive sizes - fallback format */}
-        {shouldRender && srcSet && (
+        {/* WebP source with responsive sizes */}
+        {shouldRender && srcSet && fallbackStage === 0 && (
           <source type="image/webp" srcSet={srcSet.webp} sizes={finalSizes} />
         )}
 
-        {/* Fallback img element - optimized JPEG or original for browsers without AVIF/WebP support */}
+        {/* Fallback img element - optimized JPEG or original for browsers without WebP support */}
         {shouldRender && (
           <img
             ref={imgRef}
-            src={srcSet ? srcSet.jpegFallback : absoluteSrc}
+            src={
+              fallbackStage === 2
+                ? (srcSet?.originalFallback ?? absoluteSrc)
+                : (srcSet?.jpegFallback ?? absoluteSrc)
+            }
             alt={alt}
             loading={eager || priority ? "eager" : "lazy"}
             decoding="async"
-            fetchpriority={priority || eager ? "high" : "low"}
+            {...fetchPriorityAttribute}
             onLoad={handleLoad}
             onError={(e) => {
-              // Try original source as last resort
-              const imgElement = e.currentTarget;
-              const currentSrc = imgElement.src;
-
-              if (
-                srcSet &&
-                srcSet.originalFallback &&
-                currentSrc !== srcSet.originalFallback
-              ) {
-                console.log(
-                  `[Image] Fallback 1: Trying original path: ${srcSet.originalFallback}`,
-                );
-                imgElement.src = srcSet.originalFallback;
+              // Removing the <source> is essential: changing only img.src
+              // leaves the browser selecting the failed WebP candidate.
+              if (fallbackStage === 0 && srcSet) {
+                setOptimizedFallback({
+                  source: src,
+                  stage:
+                    e.currentTarget.currentSrc === e.currentTarget.src ? 2 : 1,
+                });
                 return;
               }
-              // If no srcSet or originalFallback failed, try absoluteSrc
-              if (absoluteSrc && currentSrc !== absoluteSrc) {
-                console.log(
-                  `[Image] Fallback 2: Trying absoluteSrc: ${absoluteSrc}`,
-                );
-                imgElement.src = absoluteSrc;
+              if (fallbackStage === 1 && srcSet) {
+                setOptimizedFallback({ source: src, stage: 2 });
                 return;
               }
-              console.error(`[Image] All fallbacks failed for: ${src}`);
               handleError();
             }}
             className={`
@@ -515,7 +514,7 @@ const Image: React.FC<ImageProps> = ({
         : undefined;
 
     return (
-      <div className={aspectRatio ? `aspect-[${aspectRatio}]` : ""}>
+      <div style={aspectRatio ? { aspectRatio } : undefined}>
         {pictureWrapper}
       </div>
     );

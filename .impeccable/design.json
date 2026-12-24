@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T02:42:00Z",
+  "title": "Design System: KTL Corporate Website",
+  "extensions": {
+    "colorMeta": {
+      "brand-yellow": {
+        "role": "primary",
+        "displayName": "Corporate yellow",
+        "canonical": "#fdd338",
+        "tonalRamp": [
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#fdd338",
+          "#facc15",
+          "#fef08a",
+          "#fefce8"
+        ]
+      },
+      "brand-red": {
+        "role": "secondary",
+        "displayName": "Corporate red",
+        "canonical": "#e11a2b",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#e11a2b",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "brand-blue": {
+        "role": "tertiary",
+        "displayName": "Corporate blue",
+        "canonical": "#1c6fe3",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#1c6fe3",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "ui-primary-teal": {
+        "role": "primary",
+        "displayName": "Interaction teal",
+        "canonical": "#06607f"
+      },
+      "wordmark-slate": {
+        "role": "neutral",
+        "displayName": "Wordmark slate",
+        "canonical": "#243a4f"
+      },
+      "nav-ink": {
+        "role": "neutral",
+        "displayName": "Navigation ink",
+        "canonical": "#000c26"
+      },
+      "body-ink": {
+        "role": "neutral",
+        "displayName": "Body ink",
+        "canonical": "#585555"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White paper",
+        "canonical": "oklch(1 0 0)"
+      },
+      "ticker-yellow": {
+        "role": "secondary",
+        "displayName": "News yellow",
+        "canonical": "#ffce00"
+      },
+      "ir-gold": {
+        "role": "secondary",
+        "displayName": "Investor gold",
+        "canonical": "#f4c414"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Corporate heading",
+        "purpose": "Named H1 scale; hero overrides it."
+      },
+      "headline": {
+        "displayName": "Major section heading",
+        "purpose": "Named H2."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Named H3."
+      },
+      "body": {
+        "displayName": "Body reading",
+        "purpose": "18 CSS px at the 10px root."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "16 CSS px at the 10px root."
+      },
+      "label": {
+        "displayName": "Overline",
+        "purpose": "Uppercase label; 0.1em tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "0 2px 6px rgba(0,0,0,0.06)",
+        "purpose": "Light structural depth; desktop header."
+      },
+      {
+        "name": "shadow-2",
+        "value": "0 4px 12px rgba(0,0,0,0.08)",
+        "purpose": "Existing moderate depth token."
+      },
+      {
+        "name": "shadow-3",
+        "value": "0 8px 24px rgba(0,0,0,0.12)",
+        "purpose": "Existing stronger depth token."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade",
+        "value": "0.3s ease-out",
+        "purpose": "Committed entry fade."
+      },
+      {
+        "name": "slide",
+        "value": "0.35s ease-out",
+        "purpose": "Committed entry slide."
+      },
+      {
+        "name": "scale",
+        "value": "0.25s ease-out",
+        "purpose": "Committed entry scale."
+      },
+      {
+        "name": "announcement-marquee",
+        "value": "42s linear infinite",
+        "purpose": "Committed ticker; respect reduced motion, real pause needed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Corporate masthead",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Source-derived desktop header strip and wordmark; snippet not full interactive navigation.",
+      "html": "<div class=\"ds-header\"><div class=\"ds-strip\"></div><div class=\"ds-bar\"><span class=\"ds-wordmark\">kattali textile limited</span><a class=\"ds-nav\" href=\"#investors\">Investors</a></div></div>",
+      "css": ".ds-header{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}.ds-strip{height:15px;background:linear-gradient(90deg,#fdd338 50%,#e11a2b 50%,#e11a2b 66.33%,#000 66.33%,#000 82.66%,#1c6fe3 82.66%,#1c6fe3 100%)}.ds-bar{height:110px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px}.ds-wordmark{font:600 30px Poppins,Inter,system-ui,sans-serif;color:#243a4f}.ds-nav{font:400 17.5px Inter,system-ui,sans-serif;color:#000c26;text-decoration:none;white-space:nowrap;padding:8px 10px}.ds-nav:hover{color:#06607f}.ds-nav:focus-visible{outline:2px solid #06607f;outline-offset:2px}"
+    },
+    {
+      "name": "Announcement badge",
+      "kind": "custom",
+      "refersTo": "ticker-badge",
+      "description": "Committed News badge (link, not a functional pause).",
+      "html": "<div class=\"ds-ticker\"><a class=\"ds-news\" href=\"#news\">News <span aria-hidden=\"true\">Ⅱ</span></a><span class=\"ds-copy\">Company stories and announcements</span></div>",
+      "css": ".ds-ticker{height:38px;display:flex;align-items:center;background:#ffce00;color:#000;font:400 17px Inter,system-ui,sans-serif;overflow:hidden}.ds-news{height:100%;display:inline-flex;align-items:center;gap:5px;padding:0 8.75px;background:#e11a2b;color:#fff;text-decoration:none;font-weight:500}.ds-news:hover{background:#c91526}.ds-news:focus-visible{outline:2px solid #fff;outline-offset:-3px}.ds-copy{white-space:nowrap;padding:0 20px}"
+    },
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal background/min-height from shared Button; preview text defaults to white for contrast, unresolved foreground alias is not a normative token.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Continue</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#06607f;color:#fff;border:none;padding:7.5px 15px;font:500 18px Inter,system-ui,sans-serif;transition:background .15s}.ds-btn:hover{background:rgba(6,96,127,.9)}.ds-btn:focus-visible{outline:2px solid #06607f;outline-offset:2px}.ds-btn:disabled{opacity:.5;pointer-events:none}"
+    },
+    {
+      "name": "Dark contact field",
+      "kind": "input",
+      "description": "Source-derived dark form field, actual rounded alias unresolved.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Work email <span aria-hidden=\"true\">*</span></label><input id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\" /></div>",
+      "css": ".ds-field{padding:12px;background:rgba(23,23,23,.8);font:600 16px Inter,system-ui,sans-serif;color:#fff}.ds-field label{display:block;margin-bottom:5px}.ds-field label span{color:#fca5a5}.ds-field input{box-sizing:border-box;width:100%;border:1px solid rgba(255,255,255,.3);padding:8.75px 10px;background:rgba(10,10,10,.8);color:#fff;font:400 18px Inter,system-ui,sans-serif}.ds-field input::placeholder{color:rgba(212,212,212,.75)}.ds-field input:hover{border-color:rgba(255,255,255,.45)}.ds-field input:focus{border-color:#facc15;outline:2px solid rgba(250,204,21,.6)}"
+    },
+    {
+      "name": "Investor document heading",
+      "kind": "card",
+      "refersTo": "report-surface",
+      "description": "Document gallery typography and black rule; no fake report or cover included.",
+      "html": "<section class=\"ds-report\"><h2>Annual Reports &amp; Proxy Forms</h2><a href=\"#report\">Annual Report (PDF)</a></section>",
+      "css": ".ds-report{border-top:4px solid #0a0a0a;background:#fff;color:#0b0b0b;padding-top:17.5px;font:400 18px Inter,system-ui,sans-serif}.ds-report h2{font:700 15px Poppins,Inter,system-ui,sans-serif;margin:0 0 20px}.ds-report a{color:#0b0b0b;text-decoration:underline}.ds-report a:hover{color:#06607f}.ds-report a:focus-visible{outline:2px solid #06607f;outline-offset:2px}"
+    },
+    {
+      "name": "Footer utility",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Black footer with muted blue wordmark and readable utility link.",
+      "html": "<div class=\"ds-footer\"><strong>kattali textile limited</strong><a href=\"#governance\">Corporate Governance</a></div>",
+      "css": ".ds-footer{background:#000;color:#fff;padding:24px;display:grid;gap:12px}.ds-footer strong{font:600 34px Poppins,Inter,system-ui,sans-serif;color:#6d8eb8;line-height:1.08}.ds-footer a{color:#d4d4d4;font:400 16px Inter,system-ui,sans-serif;text-decoration:none}.ds-footer a:hover{color:#fff}.ds-footer a:focus-visible{outline:2px solid #facc15;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Corporate editorial",
+    "overview": "The site's identity is institutional and apparel-led: substantial photography, a clean white corporate masthead, strong typographic hierarchy, a fine multicolour corporate strip, selective yellow/red/blue accents and a restrained black footer. Investor and sourcing pages belong to one system, while document-heavy surfaces give priority to scanning, dates, and authentic report covers. The confirmed product direction is balanced corporate and buyer communications.",
+    "keyCharacteristics": [
+      "White editorial space, slate/ink typography and restrained branded accents.",
+      "Large, genuine manufacturing/product imagery; wide compositions with purposeful responsive crops.",
+      "Stable shared navigation, legible disclosures, clear links, and modest structural depth.",
+      "Existing production shell retained; distinguish implementation gaps from design standards."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Token Rule",
+        "body": "Use the actual brand or semantic token for its job; do not flatten teal, yellow and IR gold into a single accent. Do not invent new variants to paper over undefined token aliases.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do preserve the existing brand strip, corporate shell, genuine imagery, real public documents and balanced corporate/buyer identity.",
+      "Do use source tokens and existing components; document intentional local exceptions.",
+      "Do measure type, spacing, focus and controls at the 10px root; use explicit 44px minimum interaction targets where appropriate.",
+      "Do test clear focus, keyboard/menu access, contrast, accessible names, reduced motion and actual delivery/data states.",
+      "Do preserve the approved current live visual baseline until the next exact-head candidate is separately approved."
+    ],
+    "donts": [
+      "Don't silently convert this design record into a new brand, layout or implementation mandate.",
+      "Don't conflate bare primary teal, brand yellow, ticker yellow or investor gold.",
+      "Don't introduce speculative buyer claims, placeholder documents, false form success, stale-as-live market data or decorative certification/partner marks without verification.",
+      "Don't treat incomplete light-theme aliases, inherited CSS declarations or local uncommitted experiments as resolved design tokens."
+    ]
+  }
+}

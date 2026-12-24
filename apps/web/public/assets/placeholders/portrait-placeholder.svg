@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="600" viewBox="0 0 450 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#073944" />
+      <stop offset="1" stop-color="#041e25" />
+    </linearGradient>
+    <radialGradient id="glow" cx="225" cy="240" r="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0e7a8c" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#073944" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="450" height="600" fill="url(#bg)" />
+  <rect width="450" height="600" fill="url(#glow)" />
+  <rect width="450" height="600" fill="url(#grid)" />
+  <path d="M112 600c0-158 66-238 113-238s113 80 113 238" fill="#ffffff" fill-opacity="0.035" />
+  <path d="M160 600c0-132 58-194 105-194s105 62 105 194" stroke="#ffce00" stroke-opacity="0.26" stroke-width="1.5" />
+  <path d="M205 600c0-96 36-146 70-146s70 50 70 146" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+  <rect width="450" height="600" filter="url(#grain)" opacity="0.08" />
+  <rect x="22" y="22" width="406" height="556" rx="6" stroke="#ffffff" stroke-opacity="0.16" />
+  <rect x="32" y="32" width="386" height="536" rx="4" stroke="#ffffff" stroke-opacity="0.08" />
+  <path d="M225 72l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffce00" fill-opacity="0.85" />
+</svg>
