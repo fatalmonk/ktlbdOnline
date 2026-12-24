@@ -131,7 +131,7 @@ const DesktopMegaMenu: React.FC<DesktopMegaMenuProps> = ({
             to={item.href}
             target="_self"
             tabIndex={0}
-            className="link header-nav-typography block text-[2.2rem] font-normal leading-[1.15] tracking-normal text-[#000c26] transition-colors hover:text-[#06607f]"
+            className="link header-nav-typography block whitespace-nowrap font-normal leading-[1.15] tracking-normal text-[#000c26] transition-colors hover:text-[#06607f]"
           >
             {item.name}
           </Link>
@@ -156,7 +156,7 @@ const DesktopMegaMenu: React.FC<DesktopMegaMenuProps> = ({
           id={buttonId}
           onClick={() => toggleDropdown(item.name)}
           className={`
-            group inline-flex items-center text-[2.2rem] font-normal leading-[1.15] tracking-normal transition-all focus:outline-none
+            group relative inline-flex items-center whitespace-nowrap font-normal leading-[1.15] tracking-normal transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40
             ${isOpen ? "text-[#06607f]" : "text-[#000c26] hover:text-[#06607f]"}
           `}
           aria-haspopup="true"
@@ -166,7 +166,7 @@ const DesktopMegaMenu: React.FC<DesktopMegaMenuProps> = ({
           <span>{item.name}</span>
           {/* Aesthetic Active Underline */}
           <span
-            className={`absolute bottom-0 left-4 right-4 h-0.5 bg-primary-500 transition-all duration-300 ${isOpen ? "opacity-100" : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-50"}`}
+            className={`absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary-500 transition-all duration-300 ${isOpen ? "opacity-100" : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-50"}`}
           />
         </button>
 

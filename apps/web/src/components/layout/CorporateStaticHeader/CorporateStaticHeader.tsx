@@ -120,17 +120,17 @@ const CorporateStaticHeader: React.FC<CorporateStaticHeaderProps> = ({
           <div className="pane--static-header-container relative w-full">
             <WebMenuHidden />
             <div className="pane--static-header overflow-visible">
-              <div className="mx-auto flex h-[var(--secondary-nav-height)] w-full max-w-[1430px] items-center justify-between px-10">
+              <div className="mx-auto flex h-[var(--secondary-nav-height)] w-full max-w-[1430px] items-center justify-between gap-6 px-6 xl:gap-10 xl:px-10">
                 <div className="pane--static-header-logo">
                   <div className="module-logo">
                     <Link to="/" className="module-logo__link">
-                      <span className="module-logo__text font-heading text-h4 font-semibold tracking-tight text-[#243a4f] lowercase md:text-h3 xl:text-h2 2xl:text-h1">
+                      <span className="module-logo__text font-heading text-[2.4rem] font-semibold tracking-tight text-[#243a4f] lowercase xl:text-[3rem] 2xl:text-[3.4rem]">
                         kattali textile limited
                       </span>
                     </Link>
                   </div>
                 </div>
-                <div className="pane--static-nav ml-auto flex min-w-0 shrink items-center gap-2 overflow-visible md:gap-3 lg:gap-4">
+                <div className="pane--static-nav ml-auto flex min-w-0 shrink items-center gap-2 overflow-visible xl:gap-4">
                   <DesktopMegaMenu
                     openDropdown={openDropdown}
                     setOpenDropdown={setOpenDropdown}

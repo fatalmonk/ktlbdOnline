@@ -186,11 +186,12 @@
   background-position: 50% 0%;
 }
 
-/* Corporate static header — logo pane (IR / Macy’s-style: fixed width, left-aligned mark) */
+/* Corporate static header — logo pane (responsive width so nav never wraps at 1024–1280px) */
 .pane--static-header-logo {
   box-sizing: border-box;
   display: flex;
-  width: 440px;
+  width: auto;
+  max-width: 440px;
   min-height: var(--secondary-nav-height);
   flex-shrink: 0;
   align-items: center;
@@ -240,21 +241,54 @@
   padding: 12px 0;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .nav--desktop--list--topMenu > li > button,
-.nav--desktop--list--topMenu > li > .nav--desktop--list--innerMenu--menuItem {
-  margin: 0 5px;
-  padding: 8px;
-  font-size: 2.2rem;
+.nav--desktop--list--topMenu > li > .nav--desktop--list--innerMenu--menuItem,
+.nav--desktop--list--topMenu > li > a.link {
+  margin: 0 2px;
+  padding: 8px 10px;
+  font-size: 1.75rem;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
-.nav--desktop--list--topMenu > li > a.link {
-  margin: 0 5px;
-  padding: 8px 0;
-  font-size: 2.2rem;
-  line-height: 1.15;
+@media (min-width: 1280px) {
+  .nav--desktop--list--topMenu > li > button,
+  .nav--desktop--list--topMenu > li > .nav--desktop--list--innerMenu--menuItem,
+  .nav--desktop--list--topMenu > li > a.link {
+    margin: 0 4px;
+    padding: 8px 12px;
+    font-size: 1.95rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .nav--desktop--list--topMenu > li > button,
+  .nav--desktop--list--topMenu > li > .nav--desktop--list--innerMenu--menuItem,
+  .nav--desktop--list--topMenu > li > a.link {
+    margin: 0 5px;
+    padding: 8px 12px;
+    font-size: 2.1rem;
+  }
+}
+
+.announcement-ticker-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
 }
 
 /* Search button — desktop spec only (mobile uses compact Tailwind in HeaderSearch) */
