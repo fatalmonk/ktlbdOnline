@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { RFQ_CTA_HREF } from "@/modules/navigation/data/navigation";
 import AnnouncementTicker from "../AnnouncementTicker";
 import DesktopMegaMenu from "../DesktopMegaMenu/DesktopMegaMenu";
 import HeaderSearch from "../HeaderSearch";
@@ -91,6 +92,19 @@ const CorporateStaticHeader: React.FC<CorporateStaticHeaderProps> = ({
 
   return (
     <>
+      {/* Skip-to-content link — first focusable element for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus-outline"
+        onClick={(e) => {
+          e.preventDefault();
+          const main = document.getElementById("main-content");
+          if (main) main.scrollIntoView({ behavior: "smooth" });
+        }}
+      >
+        Skip to main content
+      </a>
+
       {/* Backdrop Overlay */}
       <div
         className={`fixed inset-0 z-[9990] bg-black/40 transition-opacity duration-300 ${
@@ -124,7 +138,7 @@ const CorporateStaticHeader: React.FC<CorporateStaticHeaderProps> = ({
                 <div className="pane--static-header-logo">
                   <div className="module-logo">
                     <Link to="/" className="module-logo__link">
-                      <span className="module-logo__text font-heading text-[2.4rem] font-semibold tracking-tight text-[#243a4f] lowercase xl:text-[3rem] 2xl:text-[3.4rem]">
+                      <span className="module-logo__text font-heading text-[3rem] font-semibold tracking-tight text-[#243a4f] lowercase xl:text-[3.5rem] 2xl:text-[3.75rem]">
                         kattali textile limited
                       </span>
                     </Link>
@@ -138,6 +152,13 @@ const CorporateStaticHeader: React.FC<CorporateStaticHeaderProps> = ({
                     setOpenWithIntent={setOpenWithIntent}
                     containerRef={containerRef}
                   />
+                  <Link
+                    to={RFQ_CTA_HREF}
+                    onClick={() => setOpenDropdown(null)}
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#243a4f] px-6 py-2.5 font-body text-[1.6rem] font-semibold leading-none text-white transition-colors hover:bg-[#1a2c3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                  >
+                    Get a Quote
+                  </Link>
                   <div className="search-container shrink-0">
                     <HeaderSearch />
                   </div>

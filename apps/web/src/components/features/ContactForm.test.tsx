@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactForm from "./ContactForm";
 
@@ -35,7 +35,9 @@ describe("ContactForm", () => {
     const user = userEvent.setup();
     render(<ContactForm />);
 
-    await user.click(screen.getByRole("button", { name: /send message/i }));
+    await user.click(
+      screen.getByRole("button", { name: /prepare email draft|send message/i }),
+    );
 
     expect(screen.getByText("Name is required")).toBeInTheDocument();
     expect(screen.getByText("Email is required")).toBeInTheDocument();
@@ -57,7 +59,9 @@ describe("ContactForm", () => {
     await user.selectOptions(screen.getByLabelText(/subject/i), "sales");
     await user.type(screen.getByLabelText(/message/i), "Too short");
 
-    await user.click(screen.getByRole("button", { name: /send message/i }));
+    await user.click(
+      screen.getByRole("button", { name: /prepare email draft|send message/i }),
+    );
 
     expect(
       screen.getByText("Name must be at least 2 characters"),
@@ -77,8 +81,7 @@ describe("ContactForm", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("submits valid client-side form without network calls and resets inputs", async () => {
-    vi.useFakeTimers();
+  it("prepares a manual email draft without claiming delivery or resetting inputs", async () => {
     render(<ContactForm />);
 
     fireEvent.change(screen.getByLabelText(/name/i), {
@@ -100,17 +103,21 @@ describe("ContactForm", () => {
       target: { value: "Requesting denim manufacturing capacity details." },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /send message/i }));
-
-    expect(screen.getByRole("button", { name: /sending/i })).toBeDisabled();
-
-    await act(async () => {
-      vi.advanceTimersByTime(1600);
-    });
+    fireEvent.click(
+      screen.getByRole("button", { name: /prepare email draft|send message/i }),
+    );
 
     expect(screen.getByRole("status")).toHaveTextContent(
-      /message sent successfully/i,
+      /nothing has been sent/i,
     );
-    expect(screen.getByLabelText(/name/i)).toHaveValue("");
+    const link = screen.getByRole("link", { name: /open email draft/i });
+    expect(link).toHaveAttribute(
+      "href",
+      expect.stringContaining("mailto:sales@ktlbd.com"),
+    );
+    expect(decodeURIComponent(link.getAttribute("href")!)).toContain(
+      "Requesting denim manufacturing capacity details.",
+    );
+    expect(screen.getByLabelText(/name/i)).toHaveValue("Test Buyer");
   });
 });

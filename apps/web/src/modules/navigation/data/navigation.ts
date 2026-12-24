@@ -29,33 +29,50 @@ export type NavLinkTop = {
 
 export type NavItem = NavDropdownItem | NavLinkTop;
 
-/** Primary URL for the Company nav section — reuse for CTAs that should match header nav. */
+/** Primary URL for the About/Company nav section — reuse for CTAs that should match header nav. */
 export const COMPANY_NAV_HREF = "/company/our-story";
+
+/** Primary CTA route for quote requests across header, mobile drawer, and hero. */
+export const RFQ_CTA_HREF = "/rfq";
 
 export const NAVIGATION_ITEMS: NavItem[] = [
   {
-    name: "Company",
+    name: "Catalogue",
     type: "dropdown",
-    href: COMPANY_NAV_HREF,
+    href: "/products",
     columns: [
       {
-        title: "About",
+        title: "Product Lines",
         links: [
-          { label: "Our Story", href: "/company/our-story" },
-          { label: "Leadership", href: "/company/leadership" },
-          { label: "Governance", href: "/company/governance" },
-        ],
-      },
-      {
-        title: "The Catalogue",
-        links: [
-          { label: "Overview", href: "/products" },
+          { label: "View All Products", href: "/products" },
           { label: "Denims", href: "/products/denims" },
           { label: "Knitwear", href: "/products/knitwear" },
           { label: "Swimwear", href: "/products/swimwear" },
           { label: "Kids'", href: "/products/kids" },
         ],
       },
+    ],
+  },
+  {
+    name: "Compliance",
+    type: "dropdown",
+    href: "/certifications",
+    columns: [
+      {
+        title: "Certifications & ESG",
+        links: [
+          { label: "Certifications", href: "/certifications" },
+          { label: "Sustainability", href: "/sustainability" },
+          { label: "Governance", href: "/company/governance" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "Capabilities",
+    type: "dropdown",
+    href: "/facilities/rmg",
+    columns: [
       {
         title: "Inside KTL",
         links: [
@@ -66,30 +83,11 @@ export const NAVIGATION_ITEMS: NavItem[] = [
           { label: "Shipping", href: "/facilities/shipping" },
         ],
       },
-    ],
-  },
-  {
-    name: "Corporate Responsibility",
-    type: "dropdown",
-    href: "/sustainability",
-    columns: [
       {
-        title: "Corporate Responsibility",
-        links: [{ label: "Sustainability", href: "/sustainability" }],
-      },
-    ],
-  },
-  {
-    name: "Newsroom",
-    type: "dropdown",
-    href: "/newsroom/stories",
-    columns: [
-      {
+        title: "Work With Us",
         links: [
-          { label: "Press", href: "/newsroom/press" },
-          { label: "Company Stories", href: "/newsroom/stories" },
-          { label: "PSI", href: "/newsroom/psi" },
-          { label: "Media Kit", href: "/newsroom/media-kit" },
+          { label: "Buyers", href: "/work-with-us/buyers" },
+          { label: "Vendors", href: "/work-with-us/vendors" },
         ],
       },
     ],
@@ -113,17 +111,26 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     ],
   },
   {
-    name: "Work With Us",
+    name: "About",
     type: "dropdown",
-    href: "/work-with-us/buyers",
+    href: COMPANY_NAV_HREF,
     columns: [
       {
-        title: "Partners",
+        title: "Company",
         links: [
-          { label: "Buyers", href: "/work-with-us/buyers" },
-          { label: "Vendors", href: "/work-with-us/vendors" },
+          { label: "Our Story", href: "/company/our-story" },
+          { label: "Leadership", href: "/company/leadership" },
           { label: "Careers", href: "/work-with-us/careers" },
           { label: "Contact", href: "/contact" },
+        ],
+      },
+      {
+        title: "Newsroom",
+        links: [
+          { label: "Press", href: "/newsroom/press" },
+          { label: "Company Stories", href: "/newsroom/stories" },
+          { label: "PSI", href: "/newsroom/psi" },
+          { label: "Media Kit", href: "/newsroom/media-kit" },
         ],
       },
     ],

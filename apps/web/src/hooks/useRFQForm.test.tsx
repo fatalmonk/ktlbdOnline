@@ -26,13 +26,16 @@ describe("useRFQForm", () => {
     expect(() => renderHook(() => useRFQForm())).not.toThrow();
   });
 
-  it("persists draft when storage is available", () => {
+  it("keeps personal details in memory only and clears the prior draft key", () => {
+    localStorage.setItem(
+      RFQ_STORAGE_KEY,
+      JSON.stringify({ contact: { name: "Old Buyer" } }),
+    );
     const { result } = renderHook(() => useRFQForm());
     act(() => {
       result.current.updateContact({ name: "Taylor" });
     });
-    const raw = localStorage.getItem(RFQ_STORAGE_KEY);
-    expect(raw).toBeTruthy();
-    expect(JSON.parse(raw!).contact.name).toBe("Taylor");
+    expect(result.current.formData.contact.name).toBe("Taylor");
+    expect(localStorage.getItem(RFQ_STORAGE_KEY)).toBeNull();
   });
 });

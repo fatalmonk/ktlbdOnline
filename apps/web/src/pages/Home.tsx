@@ -56,6 +56,7 @@ const Home = () => {
     <>
       <HomeSEO />
       <div
+        id="main-content"
         className="overflow-x-hidden"
         style={{ WebkitOverflowScrolling: "touch" }}
       >

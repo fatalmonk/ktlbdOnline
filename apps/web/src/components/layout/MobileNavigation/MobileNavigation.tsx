@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   NAVIGATION_ITEMS,
+  RFQ_CTA_HREF,
   type NavItem,
 } from "@/modules/navigation/data/navigation";
 
@@ -156,8 +157,20 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({
             top: "calc(var(--strip-height) + var(--mobile-nav-height))",
           }}
         >
-          <nav className="min-h-full px-8 pb-20 pt-32">
-            <ul className="flex flex-col gap-16">
+          <nav
+            aria-label="Mobile navigation"
+            className="min-h-full px-8 pb-20 pt-10"
+          >
+            <div className="mb-10 border-b border-neutral-200 pb-8">
+              <Link
+                to={RFQ_CTA_HREF}
+                onClick={onClose}
+                className="flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#243a4f] px-6 py-3.5 font-body text-[1.8rem] font-semibold text-white shadow-sm transition-colors hover:bg-[#1a2c3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              >
+                Get a Quote
+              </Link>
+            </div>
+            <ul className="flex flex-col gap-12">
               {NAVIGATION_ITEMS.map(renderMenuItem)}
             </ul>
           </nav>

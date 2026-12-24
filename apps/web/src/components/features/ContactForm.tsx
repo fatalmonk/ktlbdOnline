@@ -2,30 +2,13 @@ import React, { useState, Suspense } from "react";
 import { createLazyIcon } from "@/lib/lucide-icons";
 
 const Send = createLazyIcon("Send");
-const CheckCircle = createLazyIcon("CheckCircle");
-const Loader = createLazyIcon("Loader");
 
 import TextField from "../../modules/forms/TextField";
 import SelectField from "../../modules/forms/SelectField";
 import TextAreaField from "../../modules/forms/TextAreaField";
-import FormError from "../../modules/forms/FormError";
-import {
-  FormData,
-  FormErrors,
-  FormStatus,
-} from "../../modules/forms/form.types";
+import EnquiryDraft from "./EnquiryDraft";
+import { FormData, FormErrors } from "../../modules/forms/form.types";
 import { validateForm } from "../../modules/forms/form.validation";
-
-// Declare gtag for Google Analytics
-declare global {
-  interface Window {
-    gtag?: (
-      command: string,
-      targetId: string,
-      config?: Record<string, unknown>,
-    ) => void;
-  }
-}
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
@@ -38,8 +21,10 @@ const ContactForm: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [preparedDraft, setPreparedDraft] = useState<{
+    subject: string;
+    body: string;
+  } | null>(null);
 
   // Handle input changes
   const handleChange = (
@@ -48,6 +33,7 @@ const ContactForm: React.FC = () => {
     >,
   ) => {
     const { name, value } = e.target;
+    setPreparedDraft(null);
     setFormData((prev) => ({ ...prev, [name]: value }));
     // Clear error for this field
     if (errors[name as keyof FormData]) {
@@ -56,53 +42,25 @@ const ContactForm: React.FC = () => {
   };
 
   // Handle form submission
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
     const newErrors = validateForm(formData);
     setErrors(newErrors);
-
-    if (Object.keys(newErrors).length > 0) {
-      return;
-    }
-
-    setStatus("loading");
-    setErrorMessage("");
-
-    try {
-      // Simulate API call - Replace with actual endpoint
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      setStatus("success");
-
-      // Google Analytics 4 event
-      if (window.gtag) {
-        window.gtag("event", "form_submission", {
-          event_category: "Contact",
-          event_label: "Contact Form",
-          value: 1,
-        });
-      }
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        company: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-
-      // Reset success message after 5 seconds
-      setTimeout(() => setStatus("idle"), 5000);
-    } catch (error) {
-      setStatus("error");
-      setErrorMessage(
-        "Failed to send message. Please try again or contact us directly.",
-      );
-      console.error("Form submission error:", error);
-    }
+    if (Object.keys(newErrors).length > 0) return;
+    const subject =
+      subjectOptions.find((option) => option.value === formData.subject)
+        ?.label ?? "General Inquiry";
+    setPreparedDraft({
+      subject: `KTL enquiry: ${subject}`,
+      body: [
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Company: ${formData.company}`,
+        `Phone: ${formData.phone}`,
+        "",
+        formData.message,
+      ].join("\n"),
+    });
   };
 
   const subjectOptions = [
@@ -119,39 +77,15 @@ const ContactForm: React.FC = () => {
     <div className="w-full max-w-[76rem]">
       <div className="rounded-xl border border-white/20 bg-neutral-900/80 p-6 shadow-2xl backdrop-blur-sm sm:p-10">
         <h2 className="mb-2 font-heading text-h4 font-bold text-white">
-          Send us a message
+          Prepare an enquiry
         </h2>
         <p className="mb-8 text-caption text-neutral-300">
           Fields marked with <span className="text-red-300">*</span> are
-          required.
+          required. Your details stay in this tab until you choose to open an
+          email draft.
         </p>
 
-        {status === "success" && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mb-6 flex items-start gap-3 rounded-lg border border-green-400/60 bg-green-500/20 p-4"
-          >
-            <Suspense
-              fallback={<div className="mt-0.5 h-5 w-5 flex-shrink-0" />}
-            >
-              <CheckCircle
-                className="mt-0.5 flex-shrink-0 text-green-300"
-                size={20}
-              />
-            </Suspense>
-            <div>
-              <p className="text-body font-semibold text-green-100">
-                Message sent successfully!
-              </p>
-              <p className="mt-1 text-caption text-green-100/90">
-                We&apos;ll get back to you as soon as possible.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {status === "error" && <FormError message={errorMessage} />}
+        {preparedDraft && <EnquiryDraft {...preparedDraft} dark />}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {/* Name and Email Row */}
@@ -235,24 +169,12 @@ const ContactForm: React.FC = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            disabled={status === "loading"}
             className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-primary-500 px-6 py-3.5 text-body font-semibold text-black shadow-lg transition-all duration-200 hover:bg-primary-400 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 active:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {status === "loading" ? (
-              <>
-                <Suspense fallback={<div className="w-5 h-5" />}>
-                  <Loader className="animate-spin" size={20} />
-                </Suspense>
-                Sending...
-              </>
-            ) : (
-              <>
-                <Suspense fallback={<div className="w-5 h-5" />}>
-                  <Send size={20} />
-                </Suspense>
-                Send Message
-              </>
-            )}
+            <Suspense fallback={<div className="w-5 h-5" />}>
+              <Send size={20} />
+            </Suspense>
+            Prepare email draft
           </button>
         </form>
       </div>

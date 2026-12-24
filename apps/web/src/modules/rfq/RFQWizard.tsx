@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { reportMessage } from "@/lib/observability";
 import SubpageHeader from "../../components/shared/SubpageHeader";
 import { useRFQForm } from "../../hooks/useRFQForm";
 import { RFQ_STEPS } from "./data/rfq.config";
-import RFQSuccess from "./components/RFQSuccess";
+import RFQDraft from "./components/RFQSuccess";
 import RFQProgress from "./components/RFQProgress";
 import RFQNavigation from "./components/RFQNavigation";
 import {
@@ -27,38 +26,21 @@ const RFQWizard = () => {
     nextStep,
     prevStep,
     isStepValid,
-    resetForm,
+    goToStep,
   } = useRFQForm();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isDraftReady, setIsDraftReady] = useState(false);
 
-  const handleSubmit = async () => {
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    const referenceNumber = `RFQ-${new Date().getFullYear()}-${Math.floor(
-      Math.random() * 100000,
-    )
-      .toString()
-      .padStart(5, "0")}`;
-
-    reportMessage("RFQ submitted", "info", {
-      ...formData,
-      referenceNumber,
-      timestamp: new Date().toISOString(),
-    });
-
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+  const handleSubmit = () => {
+    const invalidStep = [1, 2, 3, 4, 5].find((step) => !isStepValid(step));
+    if (invalidStep) {
+      goToStep(invalidStep);
+      return;
+    }
+    setIsDraftReady(true);
   };
-  if (isSubmitted) {
+  if (isDraftReady) {
     return (
-      <RFQSuccess
-        formData={formData}
-        onSubmitAnother={() => {
-          resetForm();
-          setIsSubmitted(false);
-        }}
-      />
+      <RFQDraft formData={formData} onEdit={() => setIsDraftReady(false)} />
     );
   }
 
@@ -118,7 +100,9 @@ const RFQWizard = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-lg text-neutral-600">
-              Complete this form to receive a customized quote within 24 hours
+              Prepare your quote enquiry, then review and send it using your
+              email app. This website does not submit it automatically. Your
+              unsent details are not saved when you leave this page.
             </p>
           </div>
           <RFQProgress steps={RFQ_STEPS} currentStep={currentStep} />
@@ -136,7 +120,7 @@ const RFQWizard = () => {
             </AnimatePresence>
             <RFQNavigation
               currentStep={currentStep}
-              isSubmitting={isSubmitting}
+              isSubmitting={false}
               isStepValid={isStepValid}
               onPrevious={prevStep}
               onNext={nextStep}

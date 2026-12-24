@@ -21,16 +21,13 @@ const socialLinkClass =
   "inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400";
 
 const Footer = () => {
-  const primaryNav: { name: string; href: string }[] = [];
-  for (const item of NAVIGATION_ITEMS) {
-    primaryNav.push({ name: item.name, href: item.href });
-    if (item.name === "Corporate Responsibility") {
-      primaryNav.push({ name: "Certifications", href: "/certifications" });
-    }
-  }
+  const primaryNav = NAVIGATION_ITEMS.map((item) => ({
+    name: item.name,
+    href: item.href,
+  }));
 
   return (
-    <footer className="border-t border-white/10 bg-black text-white">
+    <footer className="border-t border-white/10 bg-black text-white pb-24">
       <div className="mx-auto max-w-[1430px] px-6 pt-16 pb-20 sm:px-10 md:pt-20 md:pb-16 lg:pt-24">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-14 xl:gap-x-20">
           {/* Column 1: Brand identity & social */}

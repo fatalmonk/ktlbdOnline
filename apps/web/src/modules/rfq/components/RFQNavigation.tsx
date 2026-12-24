@@ -54,14 +54,14 @@ const RFQNavigation = ({
         {isSubmitting ? (
           <>
             <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            Submitting...
+            Preparing...
           </>
         ) : (
           <>
             <Suspense fallback={<div className="w-5 h-5" />}>
               <Send size={20} />
             </Suspense>
-            Submit Request
+            Prepare email draft
           </>
         )}
       </button>
