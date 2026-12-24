@@ -2,6 +2,7 @@ import Image from "../../../components/media/Image";
 import IntroHighlightHero, {
   MarkerText,
 } from "../../../components/company/IntroHighlightHero";
+import LeadershipPortrait from "../../../components/company/LeadershipPortrait";
 import TimelineCarouselSection, {
   type TimelineCarouselItem,
 } from "../../../components/company/TimelineCarouselSection";
@@ -14,13 +15,23 @@ import heroGlobal1x from "@/assets/images/hero/hero-global@1x.webp";
 import heroMain1x from "@/assets/images/hero/hero-main@1x.webp";
 import StoreLocatorPlus from "../../../components/features/StoreLocatorPlus";
 
+type Leader = {
+  name: string;
+  position: string;
+  image: string;
+  placeholder?: boolean;
+  initials?: string;
+};
+
 const CompanyOurStory = () => {
   /** Name, title, and portrait — editorial grid (name + title only under photo). */
-  const leadership = [
+  const leadership: Leader[] = [
     {
       name: "Nasreen Haque",
       position: "Chairman & Founder",
-      image: "/assets/leadership/leadership-nasreen-haque.png",
+      image: "/assets/placeholders/portrait-placeholder.svg",
+      placeholder: true,
+      initials: "NH",
     },
     {
       name: "Md. Emdadul Hoque Chowdhury",
@@ -30,7 +41,9 @@ const CompanyOurStory = () => {
     {
       name: "Mohammed Anwarul Haque Ishad",
       position: "DMD",
-      image: "/assets/leadership/leadership-ishad.png",
+      image: "/assets/placeholders/portrait-placeholder.svg",
+      placeholder: true,
+      initials: "HI",
     },
     {
       name: "Mohammed Anwar Alvi",
@@ -40,22 +53,28 @@ const CompanyOurStory = () => {
     {
       name: "MR. Mizanur Rahman",
       position: "Chief Financial Officer",
-      image: "/assets/leadership/leadership-mizanur-rahman.png",
+      image: "/assets-optimized/leadership/leadership-mizanur-rahman.webp",
     },
     {
       name: "Mr. Barkat Ullah",
       position: "Company Secretary",
-      image: "/assets/leadership/leadership-barkat-ullah.png",
+      image: "/assets/placeholders/portrait-placeholder.svg",
+      placeholder: true,
+      initials: "BU",
     },
     {
       name: "Mr. Ashraful Ahsan Chowdhury",
       position: "Head of Human Resources & Compliance",
-      image: "/assets/leadership/leadership-ashraful-ahsan-chowdhury.png",
+      image: "/assets/placeholders/portrait-placeholder.svg",
+      placeholder: true,
+      initials: "AC",
     },
     {
       name: "Zahed Iqbal",
       position: "Quality & Assurance Manager",
-      image: "/assets/leadership/leadership-arif-khan.png",
+      image: "/assets/placeholders/portrait-placeholder.svg",
+      placeholder: true,
+      initials: "ZI",
     },
   ];
 
@@ -170,7 +189,7 @@ const CompanyOurStory = () => {
               </div>
               <div className="relative">
                 <Image
-                  src="designer-1.jpg"
+                  src="/assets-optimized/designer-1.webp"
                   alt="Textile manufacturing"
                   className="rounded-2xl shadow-2xl w-full h-auto"
                   width={800}
@@ -241,17 +260,25 @@ const CompanyOurStory = () => {
             <h2 className="font-heading text-3xl font-bold tracking-tight text-black md:text-4xl">
               Leadership Team
             </h2>
-            <ul className="mt-10 grid list-none grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 md:grid-cols-3 md:gap-y-12 lg:grid-cols-4 lg:gap-x-10">
+            <ul className="mt-10 grid list-none grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 md:grid-cols-2 md:gap-y-12 lg:grid-cols-4 lg:gap-x-10">
               {leadership.map((leader) => (
-                <li key={leader.name} className="text-left">
+                <li key={leader.name} className="group text-left">
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 rounded-tl-xl rounded-br-xl rounded-bl-xl rounded-tr-[2.5rem] sm:rounded-tr-[3rem]">
-                    <Image
-                      src={leader.image}
-                      alt={leader.name}
-                      className="absolute inset-0 h-full w-full object-cover object-[center_22%] scale-[1.18] origin-center"
-                      fit="cover"
-                      sizes="(min-width:1024px) 22vw, (min-width:768px) 28vw, 42vw"
-                    />
+                    {leader.placeholder ? (
+                      <LeadershipPortrait
+                        name={leader.name}
+                        initials={leader.initials ?? ""}
+                      />
+                    ) : (
+                      <Image
+                        src={leader.image}
+                        alt={leader.name}
+                        containerClassName="h-full w-full"
+                        className="absolute inset-0 h-full w-full object-cover object-[center_22%] origin-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        fit="cover"
+                        sizes="(min-width:1024px) 22vw, (min-width:768px) 28vw, 42vw"
+                      />
+                    )}
                   </div>
                   <p className="mt-4 text-base font-bold leading-tight text-black">
                     {leader.name}
