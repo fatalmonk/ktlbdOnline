@@ -46,7 +46,7 @@ vercel
 1. Go to [vercel.com](https://vercel.com)
 2. Sign in with GitHub
 3. Click "New Project"
-4. Import from GitHub: `fatalmonk/ktlbdnew`
+4. Import from GitHub: `fatalmonk/ktlbdOnline`
 5. Vercel will auto-detect Vite configuration
 6. Click "Deploy"
 
@@ -224,6 +224,6 @@ If deployment fails:
 
 ---
 
-**Last Updated:** October 26, 2024
+**Last Updated:** December 24, 2026
 **Project:** KTL Corporate Website
-**Repository:** https://github.com/fatalmonk/ktlbdnew
+**Repository:** https://github.com/fatalmonk/ktlbdOnline
