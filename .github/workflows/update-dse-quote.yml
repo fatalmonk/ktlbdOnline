@@ -1,0 +1,35 @@
+name: Refresh DSE closing quote
+
+on:
+  schedule:
+    # 09:35 UTC = 15:35 Asia/Dhaka, after the DSE session close (~14:30).
+    # DSE trades Sunday through Thursday: cron days 0-4 (0 = Sunday).
+    - cron: "35 9 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-dse-quote
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Scrape DSE and refresh price.json
+        run: node scripts/dse/update-price.mjs --commit

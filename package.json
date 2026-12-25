@@ -34,7 +34,9 @@
     "vercel:pull": "npx vercel@latest pull --yes",
     "vercel:deploy": "npx vercel@latest deploy",
     "vercel:prod": "npx vercel@latest deploy --prod",
-    "prepare": "husky"
+    "prepare": "husky",
+    "ir:stock": "node scripts/dse/update-price.mjs",
+    "ir:stock:commit": "node scripts/dse/update-price.mjs --commit"
   },
   "devDependencies": {
     "baseline-browser-mapping": "^2.10.12",
