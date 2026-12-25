@@ -1,17 +1,18 @@
 {
   "symbol": "KTL",
   "currency": "BDT",
-  "value": 17.1,
-  "asOf": "2026-12-17",
+  "value": 19.7,
+  "asOf": "2026-12-24",
   "source": "DSE",
   "sourceUrl": "https://www.dse.com.bd/company/KTL",
   "category": "Z",
-  "change": -0.1,
-  "changePercent": -0.58,
-  "volume": 2727887,
-  "priorClose": 17.2,
+  "change": 0.1,
+  "changePercent": 0.51,
+  "volume": 2438552,
+  "priorClose": 19.6,
+  "marketCapMn": 2279.582,
   "weekRange52": {
     "low": 8.5,
-    "high": 17.6
+    "high": 20.7
   }
 }
