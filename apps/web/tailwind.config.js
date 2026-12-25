@@ -208,7 +208,7 @@ export default {
         fade: "fade 0.3s ease-out",
         slide: "slide 0.35s ease-out",
         scale: "scale 0.25s ease-out",
-        "announcement-marquee": "announcement-marquee 42s linear infinite",
+        "announcement-marquee": "announcement-marquee 180s linear infinite",
       },
       keyframes: {
         fade: {
